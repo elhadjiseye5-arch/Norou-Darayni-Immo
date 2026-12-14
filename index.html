@@ -4,244 +4,115 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Norou Darayni Immo</title>
-<meta name="claude:search" content="Application mobile de gestion locative pour un immeuble de Dakar : le gérant marque un loyer payé et envoie la quittance sur WhatsApp en un clic. Les locataires paient par Wave ou Orange Money, signalent un problème et réservent une visite des logements libres. Interface verte et jaune, grosses tuiles faciles à toucher, en français.">
+<meta name="claude:search" content="Application mobile très simple de gestion locative pour un immeuble de Dakar. Les locataires paient leur loyer, signalent un problème ou demandent une visite en quelques grosses touches, une question par écran, avec envoi sur WhatsApp. Le gérant voit les logements en tuiles colorées et envoie la quittance en trois touches. Vert et jaune, en français.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
---bg:light-dark(#ffffff,#0c1712);--ink:light-dark(#10231a,#eef5f0);--mute:light-dark(#5a6b62,#9fb3a8);
---g:#0b6b3a;--g2:light-dark(#e7f3ec,#13291e);--y:#ffd23f;--r:#d7263d;--o:#f28c18;
---card:light-dark(#f4f7f5,#15241c);--line:light-dark(#dfe7e2,#24382d)}
+--bg:light-dark(#ffffff,#0c1712);--ink:light-dark(#10231a,#eef5f0);--mute:light-dark(#56685e,#a3b7ac);
+--g:#0b6b3a;--gl:light-dark(#e6f3eb,#14291e);--y:#ffd23f;--r:#d7263d;--o:#ef7d00;--wave:#1dc3ef;
+--card:light-dark(#f3f6f4,#15241c);--line:light-dark(#d9e3dd,#28402f)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif;font-weight:600;overflow-x:clip;padding-bottom:84px}
-h1,h2,h3{line-height:1.08;margin:0;font-weight:900}
-h1{font-size:clamp(32px,7vw,50px)}h2{font-size:26px}h3{font-size:20px}
-p{margin:.4em 0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.45 Nunito,system-ui,sans-serif;font-weight:700;overflow-x:clip}
+h1,h2{margin:0;line-height:1.1;font-weight:900}
+h1{font-size:30px}h2{font-size:24px}
+p{margin:.3em 0}
 a{color:inherit}
-button,input,select,textarea{font:inherit;font-size:17px}
-button,.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:10px 18px;border-radius:14px;border:0;background:var(--g);color:#fff;font-weight:800;cursor:pointer;text-decoration:none;text-align:center}
-.btn.y,button.y{background:var(--y);color:#10231a}
-.btn.wa{background:#1fae5b;color:#fff}
-.btn.ghost,button.ghost{background:var(--card);color:var(--ink);border:2px solid var(--line)}
-button.red{background:var(--r)}
-.btn.big,button.big{width:100%;min-height:64px;font-size:20px}
-:focus-visible{outline:3px solid var(--y);outline-offset:2px}
-input,select,textarea{width:100%;min-height:52px;padding:10px 14px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
-textarea{min-height:110px}
-label{display:block;font-weight:800;margin:14px 0 6px}
-.wrap{max-width:1000px;margin:0 auto;padding:0 16px}
-section.v{display:none}section.v.on{display:block}
-.hero{background:var(--g);color:#fff}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;align-items:end;padding-top:28px}
-.hero p{color:#d9efe2;font-size:18px;max-width:30em}
-.hero .acts{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 28px}
+button,input,textarea{font:inherit}
+.wrap{max-width:560px;margin:0 auto;padding:0 16px 40px}
+:focus-visible{outline:4px solid var(--y);outline-offset:2px}
+/* barre du haut */
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--line)}
+.bar .in{max-width:560px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:10px 16px}
+.back{display:inline-flex;align-items:center;gap:6px;min-height:52px;padding:0 16px;border-radius:14px;background:var(--card);border:2px solid var(--line);color:var(--ink);font-weight:900;text-decoration:none;font-size:18px;cursor:pointer}
+.bar .t{font-weight:900;font-size:19px}
+.steps{display:flex;gap:6px;margin:18px 0 6px}
+.steps i{flex:1;height:8px;border-radius:9px;background:var(--line)}
+.steps i.on{background:var(--g)}
+.q{font-size:28px;font-weight:900;margin:14px 0 16px;line-height:1.15}
+/* gros boutons */
+.big{display:flex;align-items:center;gap:16px;width:100%;min-height:96px;padding:16px 18px;border-radius:22px;border:0;text-align:left;cursor:pointer;text-decoration:none;font-weight:900;font-size:23px;line-height:1.15;margin-bottom:14px}
+.big svg{width:46px;height:46px;flex:none}
+.big small{display:block;font-size:16px;font-weight:700;opacity:.85;margin-top:2px}
+.c-g{background:var(--g);color:#fff}.c-y{background:var(--y);color:#10231a}.c-w{background:var(--wave);color:#04303c}
+.c-o{background:var(--o);color:#fff}.c-l{background:var(--card);color:var(--ink);border:3px solid var(--line)}
+.c-wa{background:#1fae5b;color:#fff}.c-r{background:var(--r);color:#fff}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:60px;border-radius:16px;border:0;font-weight:900;font-size:20px;cursor:pointer;text-decoration:none;margin-bottom:12px;padding:8px 16px;text-align:center}
+.link{background:none;border:0;color:var(--mute);text-decoration:underline;font-weight:800;font-size:17px;min-height:48px;cursor:pointer;padding:0 4px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.pick{min-height:104px;border-radius:20px;border:3px solid var(--line);background:var(--card);color:var(--ink);font-weight:900;cursor:pointer;padding:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center}
+.pick b{font-size:30px;line-height:1}.pick span{font-size:15px;color:var(--mute)}
+.pick svg{width:40px;height:40px}
+.pick.sel{border-color:var(--g);background:var(--gl)}
+.note{background:var(--gl);border-radius:18px;padding:16px;margin:10px 0 16px;font-size:19px}
+.num{font-size:28px;font-weight:900;letter-spacing:.5px}
+.empty{padding:22px;text-align:center;color:var(--mute);background:var(--card);border-radius:18px}
+textarea{width:100%;min-height:120px;padding:14px;border-radius:16px;border:3px solid var(--line);background:var(--bg);color:var(--ink);font-size:18px}
+input{width:100%;min-height:58px;padding:10px 14px;border-radius:14px;border:3px solid var(--line);background:var(--bg);color:var(--ink);font-size:19px}
+label{display:block;font-weight:900;margin:16px 0 6px}
+/* accueil */
+.hero{background:var(--g);color:#fff;padding:22px 0 0}
+.hero .in{max-width:560px;margin:0 auto;padding:0 16px;display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:10px;align-items:end}
+.hero p{color:#d8efe1;font-size:17px;margin-bottom:18px}
 .hero svg{width:100%;height:auto;display:block}
-@media(max-width:700px){.hero .wrap{grid-template-columns:1fr}.hero svg{max-height:300px}}
-.band{padding:28px 0}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-top:16px}
-.card{background:var(--card);border-radius:18px;padding:18px;border:2px solid var(--line)}
-.card .price{font-size:28px;font-weight:900;color:var(--g)}
-:root[data-theme=dark] .card .price{color:#6fd39b}
-.tag{display:inline-block;padding:4px 10px;border-radius:99px;font-size:14px;font-weight:800;background:var(--g2);color:var(--ink)}
-.muted{color:var(--mute)}
-.small{font-size:14px}
-.page{padding:24px 0}
-.page h1{font-size:34px;margin-bottom:6px}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chips button{background:var(--card);color:var(--ink);border:2px solid var(--line);min-height:48px;padding:8px 14px}
-.chips button.sel{background:var(--g);color:#fff;border-color:var(--g)}
-nav.bottom{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:2px solid var(--line);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));z-index:20;padding-bottom:env(safe-area-inset-bottom)}
-nav.bottom a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px;text-decoration:none;font-size:13px;font-weight:800;color:var(--mute);min-height:64px;justify-content:center}
-nav.bottom a.on{color:var(--g)}
-:root[data-theme=dark] nav.bottom a.on{color:#6fd39b}
-nav.bottom svg{width:26px;height:26px}
+.hero .co{color:var(--y);font-size:15px;font-weight:900}
 /* gérant */
-.gtop{background:var(--g);color:#fff;padding:18px 0 22px}
-.month{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.month button{background:rgba(255,255,255,.15);min-width:52px;font-size:24px}
-.month h2{text-transform:capitalize;text-align:center}
-.meter{height:16px;background:rgba(255,255,255,.2);border-radius:99px;margin:14px 0 6px;overflow:hidden}
+.gtop{background:var(--g);color:#fff}
+.gtop .in{max-width:560px;margin:0 auto;padding:12px 16px 20px}
+.mrow{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.mrow button{min-width:56px;min-height:52px;border-radius:14px;border:0;background:rgba(255,255,255,.16);color:#fff;font-size:26px;font-weight:900;cursor:pointer}
+.mrow h1{text-transform:capitalize;font-size:26px;text-align:center}
+.meter{height:18px;background:rgba(255,255,255,.22);border-radius:99px;margin:14px 0 8px;overflow:hidden}
 .meter i{display:block;height:100%;background:var(--y);border-radius:99px}
-.sum{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;font-weight:800}
-.sum b{font-size:24px}
-.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:16px 0}
-.tabs button{background:var(--card);color:var(--ink);border:2px solid var(--line);padding:6px;font-size:15px;min-height:52px}
-.tabs button.sel{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
-.tile{display:block;text-align:left;width:100%;min-height:130px;border-radius:18px;padding:14px;border:3px solid transparent;background:var(--card);color:var(--ink);flex-direction:column;align-items:stretch;justify-content:flex-start}
-.tile .id{font-size:30px;font-weight:900;line-height:1}
-.tile .who{font-size:16px;margin-top:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.tile .st{display:inline-block;margin-top:10px;padding:5px 10px;border-radius:99px;font-size:14px;font-weight:900}
-.t-paye{border-color:#1fae5b}.t-paye .st{background:#1fae5b;color:#fff}
-.t-attente{border-color:var(--o)}.t-attente .st{background:var(--o);color:#fff}
-.t-libre .st{background:var(--line);color:var(--ink)}
-.t-config{border-style:dashed;border-color:var(--line)}.t-config .st{background:var(--y);color:#10231a}
-.list{display:grid;gap:10px}
-.row{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px}
-.row .top{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center}
-.row .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.row .acts>*{flex:1 1 130px;min-height:48px}
-.urg{background:var(--r);color:#fff}
-/* sheet */
-#ov{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;z-index:40}
+.gtop .big-n{font-size:30px;font-weight:900}
+.msg{font-size:20px;font-weight:900;margin:18px 0 12px}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.tile{min-height:112px;border-radius:18px;border:4px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;padding:8px 6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center}
+.tile b{font-size:30px;line-height:1}
+.tile span{font-size:14px;font-weight:900;padding:3px 8px;border-radius:99px;white-space:nowrap}
+.tile.paye{border-color:#1fae5b}.tile.paye span{background:#1fae5b;color:#fff}
+.tile.attente{border-color:var(--o)}.tile.attente span{background:var(--o);color:#fff}
+.tile.libre span{background:var(--line)}
+.tile.config{border-style:dashed}.tile.config span{background:var(--y);color:#10231a}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin:12px 0 22px;font-size:15px;color:var(--mute)}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:5px}
+.row{background:var(--card);border:3px solid var(--line);border-radius:18px;padding:14px;margin-bottom:12px}
+.row .top{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.tag{display:inline-block;padding:3px 10px;border-radius:99px;font-size:14px;font-weight:900;background:var(--line)}
+.tag.u{background:var(--r);color:#fff}
+/* fenêtre */
+#ov{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;z-index:40}
 #ov.on{display:block}
-#sheet{position:fixed;left:0;right:0;bottom:0;max-height:92vh;overflow:auto;background:var(--bg);border-radius:22px 22px 0 0;padding:18px 16px calc(24px + env(safe-area-inset-bottom));z-index:41;display:none;max-width:640px;margin:0 auto}
+#sheet{position:fixed;left:0;right:0;bottom:0;max-height:94vh;overflow:auto;background:var(--bg);border-radius:24px 24px 0 0;padding:16px 16px calc(24px + env(safe-area-inset-bottom));z-index:41;display:none;max-width:560px;margin:0 auto}
 #sheet.on{display:block}
-#sheet .x{float:right;background:var(--card);color:var(--ink);min-width:52px}
-.stack2{display:grid;gap:10px;margin-top:14px}
-.modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
-.modes button{min-height:76px;font-size:19px;background:var(--card);color:var(--ink);border:3px solid var(--line)}
+.shd{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:8px}
+.x{min-width:56px;min-height:56px;border-radius:16px;border:0;background:var(--card);color:var(--ink);font-size:22px;font-weight:900;cursor:pointer}
+details{margin-top:18px}
+summary{cursor:pointer;font-weight:900;color:var(--mute);min-height:48px;display:flex;align-items:center}
 /* quittance */
-.q{background:#fff;color:#10231a;border-radius:16px;border:2px solid #10231a;padding:18px;position:relative;margin-top:14px;overflow:hidden}
-.q .hd{display:flex;justify-content:space-between;gap:10px;border-bottom:3px solid var(--g);padding-bottom:10px;margin-bottom:10px}
-.q .co{font-weight:900;font-size:20px;color:var(--g)}
-.q dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;margin:0}
-.q dt{color:#5a6b62}.q dd{margin:0;font-weight:800}
-.q .amt{font-size:32px;font-weight:900;margin-top:10px}
-.q .stamp{position:absolute;right:14px;bottom:18px;transform:rotate(-12deg);border:4px solid #1fae5b;color:#1fae5b;font-weight:900;font-size:22px;padding:4px 12px;border-radius:10px;opacity:.85}
-#toast{position:fixed;left:50%;top:16px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;font-weight:800;z-index:60;display:none;max-width:90vw}
-.note{background:var(--g2);border-radius:14px;padding:12px 14px;margin-top:12px}
-.empty{padding:20px;text-align:center;color:var(--mute);background:var(--card);border-radius:16px}
-@media(prefers-reduced-motion:no-preference){#sheet.on{animation:up .2s ease-out}@keyframes up{from{transform:translateY(40px);opacity:.5}}}
+.qt{background:#fff;color:#10231a;border-radius:16px;border:2px solid #10231a;padding:16px;position:relative;margin:10px 0 16px;overflow:hidden;font-size:16px}
+.qt .hd{display:flex;justify-content:space-between;gap:10px;border-bottom:3px solid var(--g);padding-bottom:8px;margin-bottom:8px}
+.qt .co2{font-weight:900;font-size:18px;color:var(--g)}
+.qt dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 12px;margin:0}
+.qt dt{color:#56685e}.qt dd{margin:0;font-weight:900}
+.qt .amt{font-size:30px;font-weight:900;margin-top:8px}
+.qt .stamp{position:absolute;right:12px;bottom:14px;transform:rotate(-12deg);border:4px solid #1fae5b;color:#1fae5b;font-weight:900;font-size:20px;padding:2px 10px;border-radius:10px}
+#toast{position:fixed;left:50%;top:14px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:14px 20px;border-radius:14px;font-weight:900;z-index:60;display:none;max-width:92vw;text-align:center}
+@media(prefers-reduced-motion:no-preference){#sheet.on{animation:up .2s ease-out}@keyframes up{from{transform:translateY(40px);opacity:.4}}}
 </style>
 </head>
 <body>
-
-<!-- ACCUEIL (public) -->
-<section class="v" id="v-accueil">
-  <div class="hero">
-    <div class="wrap">
-      <div>
-        <p style="margin:0;font-weight:800;color:var(--y)">Norou Darayni Immo · Dakar</p>
-        <h1>Dalal ak jàmm. Votre logement, géré simplement.</h1>
-        <p>Payez votre loyer par Wave ou Orange Money, recevez votre quittance sur WhatsApp, signalez un problème ou réservez une visite.</p>
-        <div class="acts">
-          <a class="btn y" href="#payer">Payer mon loyer</a>
-          <a class="btn ghost" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.5)" href="#reserver">Réserver une visite</a>
-        </div>
-      </div>
-      <svg viewBox="0 0 400 330" role="img" aria-label="L'immeuble : 3 appartements, 5 studios et une boutique au rez-de-chaussée">
-        <rect x="0" y="310" width="400" height="20" fill="#08502b"/>
-        <rect x="60" y="40" width="280" height="270" fill="#f6ead2"/>
-        <rect x="52" y="30" width="296" height="16" fill="#e8d6b0"/>
-        <rect x="300" y="12" width="26" height="22" fill="#e8d6b0"/>
-        <g fill="#0b6b3a" opacity=".9">
-          <rect x="60" y="112" width="280" height="6"/><rect x="60" y="182" width="280" height="6"/><rect x="60" y="246" width="280" height="6"/>
-        </g>
-        <g id="win" fill="#8fc7e8" stroke="#6b4f2a" stroke-width="3">
-          <rect x="80" y="60" width="44" height="40"/><rect x="178" y="60" width="44" height="40"/><rect x="276" y="60" width="44" height="40"/>
-          <rect x="80" y="130" width="44" height="40"/><rect x="178" y="130" width="44" height="40"/><rect x="276" y="130" width="44" height="40"/>
-          <rect x="80" y="198" width="44" height="40"/><rect x="178" y="198" width="44" height="40"/><rect x="276" y="198" width="44" height="40"/>
-        </g>
-        <g fill="#ffd23f"><rect x="76" y="98" width="52" height="5"/><rect x="174" y="168" width="52" height="5"/><rect x="272" y="236" width="52" height="5"/></g>
-        <rect x="200" y="258" width="130" height="52" fill="#3a2a17"/>
-        <rect x="208" y="266" width="114" height="44" fill="#c9a56b"/>
-        <path d="M196 252h138l-10 14h-118z" fill="#ffd23f"/>
-        <path d="M216 252h14l-3 14h-14zM244 252h14l-1 14h-14zM272 252h14l1 14h-14zM300 252h14l3 14h-14z" fill="#0b6b3a"/>
-        <text x="265" y="292" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="15" fill="#3a2a17">BOUTIQUE</text>
-        <rect x="96" y="262" width="40" height="48" fill="#6b4f2a"/><circle cx="128" cy="288" r="3" fill="#ffd23f"/>
-        <g fill="#2f8f4e"><circle cx="30" cy="270" r="26"/><circle cx="372" cy="276" r="22"/></g>
-        <g fill="#6b4f2a"><rect x="27" y="290" width="6" height="22"/><rect x="369" y="292" width="6" height="20"/></g>
-        <circle cx="360" cy="40" r="18" fill="#ffd23f"/>
-      </svg>
-    </div>
-  </div>
-  <div class="band"><div class="wrap">
-    <h2>Logements disponibles</h2>
-    <p class="muted">3 appartements de 2 chambres + salon, 5 studios (chambre + salon) et une boutique.</p>
-    <div class="grid" id="dispo"><div class="empty">Chargement des disponibilités…</div></div>
-  </div></div>
-  <div class="band" style="background:var(--g2)"><div class="wrap">
-    <h2>Que voulez-vous faire ?</h2>
-    <div class="grid">
-      <a class="card" href="#payer" style="text-decoration:none"><h3>Payer mon loyer</h3><p class="muted">Wave, Orange Money ou espèces. Quittance envoyée sur WhatsApp.</p></a>
-      <a class="card" href="#signaler" style="text-decoration:none"><h3>Signaler un problème</h3><p class="muted">Fuite d'eau, électricité, porte… Le gérant et le propriétaire sont prévenus.</p></a>
-      <a class="card" href="#reserver" style="text-decoration:none"><h3>Réserver une visite</h3><p class="muted">Choisissez un logement libre et un jour pour le visiter.</p></a>
-    </div>
-    <p class="small muted" style="margin-top:20px" id="contact"></p>
-  </div></div>
-</section>
-
-<!-- PAYER -->
-<section class="v" id="v-payer"><div class="wrap page">
-  <h1>Payer mon loyer</h1>
-  <p class="muted">Payez, puis envoyez la preuve au gérant. Votre quittance arrive sur WhatsApp dès qu'il confirme.</p>
-  <form data-form="payer">
-    <label for="p-log">Mon logement</label>
-    <select id="p-log" name="log" required></select>
-    <label for="p-nom">Mon nom</label>
-    <input id="p-nom" name="nom" required autocomplete="name" placeholder="Ex. : Fatou Ndiaye">
-    <label for="p-mois">Mois payé</label>
-    <select id="p-mois" name="mois"></select>
-    <label for="p-mt">Montant (FCFA)</label>
-    <input id="p-mt" name="mt" inputmode="numeric" required placeholder="Ex. : 100000">
-    <label>Comment payez-vous ?</label>
-    <div class="chips" id="p-modes"></div>
-    <input type="hidden" name="mode" id="p-mode" value="Wave">
-    <div class="note" id="p-howto"></div>
-    <label for="p-ref">Référence de la transaction (facultatif)</label>
-    <input id="p-ref" name="ref" placeholder="Ex. : T-AB12CD34">
-    <div style="margin-top:18px"><button class="big" type="submit">Envoyer la preuve au gérant</button></div>
-  </form>
-  <div id="p-out"></div>
-</div></section>
-
-<!-- SIGNALER -->
-<section class="v" id="v-signaler"><div class="wrap page">
-  <h1>Signaler un problème</h1>
-  <p class="muted">Décrivez le problème : le gérant le reçoit sur WhatsApp et le note pour le propriétaire.</p>
-  <form data-form="signal-public" id="f-sig"></form>
-  <div id="s-out"></div>
-</div></section>
-
-<!-- RESERVER -->
-<section class="v" id="v-reserver"><div class="wrap page">
-  <h1>Réserver une visite</h1>
-  <p class="muted">Laissez vos coordonnées, le gérant vous rappelle pour fixer la visite.</p>
-  <form data-form="resa-public" id="f-res"></form>
-  <div id="r-out"></div>
-</div></section>
-
-<!-- GERANT -->
-<section class="v" id="v-gerant">
-  <div class="gtop"><div class="wrap">
-    <div class="month">
-      <button type="button" data-act="m-prev" aria-label="Mois précédent">‹</button>
-      <h2 id="g-month"></h2>
-      <button type="button" data-act="m-next" aria-label="Mois suivant">›</button>
-    </div>
-    <div class="meter"><i id="g-bar" style="width:0"></i></div>
-    <div class="sum"><span>Encaissé <b id="g-enc">0</b></span><span>Attendu <b id="g-att">0</b></span></div>
-  </div></div>
-  <div class="wrap">
-    <div class="tabs" id="g-tabs">
-      <button type="button" data-tab="loyers" class="sel">Loyers</button>
-      <button type="button" data-tab="pb">Problèmes</button>
-      <button type="button" data-tab="visites">Visites</button>
-      <button type="button" data-tab="reglages">Réglages</button>
-    </div>
-    <div id="g-body"><div class="empty">Chargement…</div></div>
-  </div>
-</section>
-
-<nav class="bottom" aria-label="Menu">
-  <a href="#accueil" data-nav="accueil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M3 11 12 4l9 7v9h-6v-6H9v6H3z"/></svg>Accueil</a>
-  <a href="#payer" data-nav="payer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg>Payer</a>
-  <a href="#signaler" data-nav="signaler"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17v.5"/></svg>Problème</a>
-  <a href="#reserver" data-nav="reserver"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Visite</a>
-  <a href="#gerant" data-nav="gerant"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Gérant</a>
-</nav>
-
+<div id="app"></div>
 <div id="ov" data-act="close"></div>
 <div id="sheet" role="dialog" aria-modal="true"></div>
 <div id="toast" role="status"></div>
 
 <script>
 {
-/* Réglages par défaut (visibles même sans connexion). Le gérant peut les changer dans Réglages. */
-const CONFIG={societe:'Norou Darayni Immo',ville:'Dakar',adresse:'',telGerant:'',telProprio:'',wave:'',om:'',free:''};
-
+/* ===== Réglages par défaut (visibles par tout le monde, même sans connexion) ===== */
+const CONFIG={societe:'Norou Darayni Immo',ville:'Dakar',adresse:'',telGerant:'',telProprio:'',wave:'',om:''};
 const GERANT_URL='https://claude.ai/artifact/CCEBDS7hfr6XypVjXKEFoL';
 
 const UNITS=[
@@ -250,8 +121,24 @@ const UNITS=[
  {id:'B1',t:'bt'}];
 const TYPES={f3:['Appartement','2 chambres + salon'],st:['Studio','Chambre + salon'],bt:['Boutique','Local commercial']};
 const MOIS=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
-const MODES=['Espèces','Wave','Orange Money','Free Money'];
-const CATS=['Eau / fuite','Électricité','Plomberie / WC','Porte / serrure','Climatisation','Peinture / murs','Voisinage / bruit','Autre'];
+
+/* icônes */
+const I={
+ pay:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"><rect x="5" y="11" width="38" height="27" rx="4"/><path d="M5 19h38M12 30h10"/></svg>',
+ pb:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"><path d="M24 5 3 42h42z"/><path d="M24 19v10M24 35v1"/></svg>',
+ home:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"><path d="M6 22 24 7l18 15v20H30V30H18v12H6z"/></svg>',
+ key:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.5"><circle cx="16" cy="24" r="9"/><path d="M25 24h18M37 24v7M43 24v5"/></svg>',
+ wa:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"><path d="M8 40l3-9a16 16 0 1 1 6 6z"/><path d="M18 18c0 7 5 12 12 12l3-3-4-3-2 2c-3-1-5-3-6-6l2-2-3-4z" fill="currentColor" stroke="none"/></svg>',
+ eau:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"><path d="M24 5c8 11 13 18 13 25a13 13 0 0 1-26 0c0-7 5-14 13-25z"/></svg>',
+ elec:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"><path d="M27 4 10 27h12l-3 17 18-24H25z"/></svg>',
+ porte:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"><path d="M12 43V6h24v37M6 43h36"/><circle cx="30" cy="25" r="1.5" fill="currentColor"/></svg>',
+ wc:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"><path d="M10 8h12v14H10zM8 22h30a10 10 0 0 1-10 12v8H18v-8"/></svg>',
+ clim:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"><path d="M24 4v40M7 14l34 20M7 34l34-20"/></svg>',
+ autre:'<svg viewBox="0 0 48 48" fill="currentColor"><circle cx="12" cy="24" r="4"/><circle cx="24" cy="24" r="4"/><circle cx="36" cy="24" r="4"/></svg>',
+ cash:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.5"><rect x="4" y="12" width="40" height="24" rx="3"/><circle cx="24" cy="24" r="6"/></svg>',
+ phone:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.5"><rect x="13" y="4" width="22" height="40" rx="4"/><path d="M21 37h6"/></svg>',
+ set:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.5"><circle cx="24" cy="24" r="7"/><path d="M24 4v7M24 37v7M4 24h7M37 24h7M10 10l5 5M33 33l5 5M10 38l5-5M33 15l5-5"/></svg>'};
+const PBS=[['eau','Eau / fuite'],['elec','Électricité'],['wc','Toilettes'],['porte','Porte / serrure'],['clim','Climatisation'],['autre','Autre chose']];
 
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -262,11 +149,13 @@ const curKey=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()
 const shift=(k,n)=>{let[y,m]=k.split('-').map(Number);m+=n;while(m<1){m+=12;y--}while(m>12){m-=12;y++}return y+'-'+pad(m)};
 const moisNom=k=>{const[y,m]=k.split('-');return MOIS[+m-1]+' '+y};
 const frDate=s=>{if(!s)return'';const[y,m,d]=s.split('-');return d+'/'+m+'/'+y};
-const unitName=id=>{const u=UNITS.find(x=>x.id===id);return u?TYPES[u.t][0]+' '+id:id};
-const unitType=id=>{const u=UNITS.find(x=>x.id===id);return u?TYPES[u.t][1]:''};
+const uOf=id=>UNITS.find(x=>x.id===id);
+const unitName=id=>{const u=uOf(id);return u?TYPES[u.t][0]+' '+id:id};
+const unitType=id=>{const u=uOf(id);return u?TYPES[u.t][1]:''};
 const num=v=>{let d=String(v||'').replace(/\D/g,'');if(d.startsWith('00'))d=d.slice(2);if(d.length===9)d='221'+d;return d};
 const wa=(tel,txt)=>'https://wa.me/'+num(tel)+'?text='+encodeURIComponent(txt);
 const safeUrl=u=>/^https:\/\//i.test(u||'')?u:'';
+const digits=v=>+String(v||'').replace(/\D/g,'')||0;
 
 function lettres(n){n=Math.round(+n||0);if(!n)return'zéro';
  const u=['','un','deux','trois','quatre','cinq','six','sept','huit','neuf','dix','onze','douze','treize','quatorze','quinze','seize','dix-sept','dix-huit','dix-neuf'];
@@ -285,27 +174,144 @@ function lettres(n){n=Math.round(+n||0);if(!n)return'zéro';
  if(r)p.push(c999(r));
  return p.join('-')}
 
-/* ---------- état ---------- */
-const S={cfg:{...CONFIG},logs:{},ann:{},fac:{},pb:[],vis:[],loaded:false,annLoaded:false};
-let db=null,canEdit=null,gTab='loyers',mois=curKey();
+/* ===== état ===== */
+const S={cfg:{...CONFIG},logs:{},ann:{},fac:{},pb:[],loaded:false,annLoaded:false};
+let db=null,dbTried=false,canEdit=null,mois=curKey();
+let W={}; // parcours en cours (étape, choix)
+const mem={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{localStorage.setItem(k,v)}catch{}}};
 
-/* ---------- petits outils UI ---------- */
-let tt;function toast(t){const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(tt);tt=setTimeout(()=>e.style.display='none',3200)}
-function sheet(html){$('#sheet').innerHTML='<button type="button" class="x" data-act="close" aria-label="Fermer">✕</button>'+html;$('#sheet').classList.add('on');$('#ov').classList.add('on');$('#sheet').scrollTop=0}
+let tt;function toast(t){const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(tt);tt=setTimeout(()=>e.style.display='none',3000)}
+function sheet(title,html){$('#sheet').innerHTML=`<div class="shd"><h2>${title}</h2><button type="button" class="x" data-act="close" aria-label="Fermer">✕</button></div>`+html;$('#sheet').classList.add('on');$('#ov').classList.add('on');$('#sheet').scrollTop=0}
 function closeSheet(){$('#sheet').classList.remove('on');$('#ov').classList.remove('on')}
-async function save(fn,okMsg){if(!db){toast('Connexion indisponible : réessayez plus tard.');return false}
- try{await fn();if(okMsg)toast(okMsg);return true}
- catch(e){toast(e&&e.code==='invalid_argument'?'Action réservée au gérant.':e&&e.code==='quota_exceeded'?'Mémoire pleine : supprimez d\'anciennes données.':'Échec de l\'enregistrement, réessayez.');return false}}
+async function save(fn,ok){if(!db){toast('Pas de connexion. Réessayez.');return false}
+ try{await fn();if(ok)toast(ok);return true}
+ catch(e){toast(e&&e.code==='invalid_argument'?'Réservé au gérant.':'Échec. Vérifiez internet et réessayez.');return false}}
 
-/* ---------- routage ---------- */
-const VIEWS=['accueil','payer','signaler','reserver','gerant'];
-function route(){const h=location.hash.slice(1);const v=VIEWS.includes(h)?h:'accueil';
- document.querySelectorAll('section.v').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
- document.querySelectorAll('nav.bottom a').forEach(a=>a.classList.toggle('on',a.dataset.nav===v));
- closeSheet();window.scrollTo(0,0);if(v==='gerant')renderG()}
-addEventListener('hashchange',route);
+/* ===== morceaux d'écran ===== */
+const bar=(title,back='#')=>`<div class="bar"><div class="in"><a class="back" href="${back}">‹ Retour</a><span class="t">${title}</span></div></div>`;
+const steps=(n,of)=>`<div class="steps" aria-label="Étape ${n} sur ${of}">${Array.from({length:of},(_,i)=>`<i class="${i<n?'on':''}"></i>`).join('')}</div>`;
+const unitPicker=act=>`<div class="grid3">${UNITS.map(u=>`<button type="button" class="pick" data-act="${act}" data-id="${u.id}"><b>${u.id}</b><span>${TYPES[u.t][0]}</span></button>`).join('')}</div>`;
+const waBtn=(href,label)=>`<a class="big c-wa" target="_blank" rel="noopener" href="${esc(href)}">${I.wa}<span>${label}</span></a>`;
 
-/* ---------- textes WhatsApp ---------- */
+/* ===== ÉCRANS CLIENT ===== */
+function vAccueil(){const c=S.cfg;return `
+ <div class="hero"><div class="in">
+  <div><div class="co">${esc(c.societe)} · ${esc(c.ville)}</div><h1 style="margin-top:6px">Dalal ak jàmm</h1><p>Que voulez-vous faire&nbsp;?</p></div>
+  <svg viewBox="0 0 150 150" aria-hidden="true"><rect x="22" y="22" width="106" height="128" fill="#f6ead2"/><rect x="18" y="16" width="114" height="9" fill="#e8d6b0"/>
+  <g fill="#8fc7e8" stroke="#6b4f2a" stroke-width="2"><rect x="32" y="34" width="22" height="20"/><rect x="64" y="34" width="22" height="20"/><rect x="96" y="34" width="22" height="20"/><rect x="32" y="68" width="22" height="20"/><rect x="64" y="68" width="22" height="20"/><rect x="96" y="68" width="22" height="20"/><rect x="32" y="102" width="22" height="18"/></g>
+  <path d="M66 112h60l-5 8H71z" fill="#ffd23f"/><rect x="72" y="120" width="48" height="30" fill="#c9a56b"/><rect x="36" y="126" width="16" height="24" fill="#6b4f2a"/></svg>
+ </div></div>
+ <div class="wrap" style="padding-top:20px">
+  <a class="big c-y" href="#payer">${I.pay}<span>Payer mon loyer<small>Wave, Orange Money ou espèces</small></span></a>
+  <a class="big c-l" href="#probleme">${I.pb}<span>J'ai un problème<small>Eau, électricité, porte…</small></span></a>
+  <a class="big c-l" href="#louer">${I.home}<span>Je cherche un logement<small>Voir ce qui est libre</small></span></a>
+  <p style="text-align:center;margin-top:22px"><a class="link" href="#gerant">Espace gérant</a></p>
+ </div>`}
+
+/* Payer : 1 logement → 2 moyen → 3 payer + prévenir */
+function vPayer(){const c=S.cfg;
+ if(!W.log){const saved=mem.get('ndi-log');
+  return bar('Payer mon loyer')+`<div class="wrap">${steps(1,3)}
+  ${saved&&uOf(saved)?`<div class="q">Vous habitez au ${esc(saved)} ?</div>
+   <button type="button" class="big c-g" data-act="p-log" data-id="${esc(saved)}">Oui, ${esc(unitName(saved))}</button>
+   <button type="button" class="link" data-act="p-forget">Non, choisir un autre logement</button>`
+  :`<div class="q">Quel est votre logement ?</div>${unitPicker('p-log')}`}</div>`}
+ if(!W.mode)return bar('Payer mon loyer')+`<div class="wrap">${steps(2,3)}<div class="q">Comment allez-vous payer ?</div>
+  <button type="button" class="big c-w" data-act="p-mode" data-m="Wave">${I.phone}<span>Wave</span></button>
+  <button type="button" class="big c-o" data-act="p-mode" data-m="Orange Money">${I.phone}<span>Orange Money</span></button>
+  <button type="button" class="big c-l" data-act="p-mode" data-m="Espèces">${I.cash}<span>En espèces<small>Je donne l'argent au gérant</small></span></button></div>`;
+ const m=W.mode,mo=moisNom(curKey());
+ const msg=`Bonjour, ici le locataire du ${unitName(W.log)}.\nJ'ai payé le loyer de ${mo} par ${m}.\nMerci de m'envoyer la quittance. Jërëjëf !`;
+ let how='';
+ if(m==='Wave')how=safeUrl(c.wave)?`<div class="q">1. Payez avec Wave</div><a class="big c-w" target="_blank" rel="noopener" href="${esc(safeUrl(c.wave))}">${I.phone}<span>Ouvrir Wave et payer</span></a>`
+  :`<div class="q">1. Envoyez l'argent par Wave</div><div class="note">Au numéro du gérant :<div class="num">${esc(c.telGerant||'demandez-le au gérant')}</div></div>`;
+ else if(m==='Orange Money')how=`<div class="q">1. Envoyez l'argent par Orange Money</div><div class="note">Tapez <b>#144#</b> sur votre téléphone, puis envoyez au :<div class="num">${esc(c.om||c.telGerant||'demandez-le au gérant')}</div></div>`;
+ else how=`<div class="q">1. Donnez l'argent au gérant</div><div class="note">Il vous enverra la quittance sur WhatsApp.</div>`;
+ return bar('Payer mon loyer')+`<div class="wrap">${steps(3,3)}${how}
+  <div class="q">2. ${m==='Espèces'?'Ou prévenez-le':'Prévenez le gérant'}</div>
+  ${waBtn(wa(c.telGerant,msg),"J'ai payé, prévenir le gérant")}
+  <p class="muted" style="color:var(--mute)">WhatsApp s'ouvre avec le message déjà écrit. Appuyez sur Envoyer.</p></div>`}
+
+/* Problème : 1 logement → 2 type → 3 détails + envoi */
+function vProbleme(){const c=S.cfg;
+ if(!W.log){const saved=mem.get('ndi-log');
+  return bar("J'ai un problème")+`<div class="wrap">${steps(1,3)}
+  ${saved&&uOf(saved)?`<div class="q">Le problème est au ${esc(saved)} ?</div>
+   <button type="button" class="big c-g" data-act="s-log" data-id="${esc(saved)}">Oui, ${esc(unitName(saved))}</button>
+   <button type="button" class="link" data-act="p-forget">Non, un autre logement</button>`
+  :`<div class="q">Dans quel logement ?</div>${unitPicker('s-log')}`}</div>`}
+ if(!W.cat)return bar("J'ai un problème")+`<div class="wrap">${steps(2,3)}<div class="q">Quel problème ?</div>
+  <div class="grid2">${PBS.map(([k,l])=>`<button type="button" class="pick" data-act="s-cat" data-c="${l}">${I[k]}<span style="font-size:17px;color:var(--ink)">${l}</span></button>`).join('')}</div></div>`;
+ return bar("J'ai un problème")+`<div class="wrap">${steps(3,3)}<div class="q">${esc(W.cat)} au ${esc(W.log)}</div>
+  <label for="s-desc">Expliquez en quelques mots (facultatif)</label>
+  <textarea id="s-desc" placeholder="Ex. : l'eau coule sous l'évier depuis hier."></textarea>
+  <div class="grid2" style="margin:14px 0 18px">
+   <button type="button" class="pick ${W.urg?'':'sel'}" data-act="s-urg" data-u="0"><span style="font-size:18px;color:var(--ink)">Ça peut attendre</span></button>
+   <button type="button" class="pick ${W.urg?'sel':''}" data-act="s-urg" data-u="1" style="${W.urg?'border-color:var(--r)':''}"><span style="font-size:18px;color:var(--ink)">C'est urgent</span></button></div>
+  <a class="big c-wa" id="s-go" target="_blank" rel="noopener" href="${esc(pbHref(c.telGerant))}">${I.wa}<span>Envoyer au gérant</span></a>
+  ${c.telProprio?`<a class="btn c-l" id="s-go2" target="_blank" rel="noopener" href="${esc(pbHref(c.telProprio))}">Envoyer aussi au propriétaire</a>`:''}</div>`}
+const pbHref=tel=>{const d=(($('#s-desc')||{}).value||'').trim();return wa(tel,`Problème – ${unitName(W.log)}${W.urg?' (URGENT)':''}\n${W.cat}${d?'\n'+d:''}`)};
+document.addEventListener('input',e=>{if(e.target.id==='s-desc'){const g=$('#s-go'),p=$('#s-go2');if(g)g.href=pbHref(S.cfg.telGerant);if(p)p.href=pbHref(S.cfg.telProprio)}});
+
+function vLouer(){const c=S.cfg;const free=UNITS.filter(u=>S.ann[u.id]&&S.ann[u.id].dispo);
+ let h;
+ if(!S.annLoaded&&!(dbTried&&!db))h='<div class="empty">Chargement…</div>';
+ else if(!free.length)h=`<div class="note">${S.annLoaded?'Aucun logement n\'est libre en ce moment.':'Demandez au gérant ce qui est libre.'}</div>${waBtn(wa(c.telGerant,'Bonjour, je cherche un logement. Avez-vous quelque chose de libre ?'),'Demander au gérant')}`;
+ else h=free.map(u=>{const a=S.ann[u.id];return `<div class="row"><div class="top"><b style="font-size:22px">${esc(unitName(u.id))}</b><span class="tag">${esc(TYPES[u.t][1])}</span></div>
+  ${a.loyer?`<div class="num" style="color:var(--g);margin-top:4px">${esc(fcfa(a.loyer))}<span style="font-size:16px;color:var(--mute)"> / mois</span></div>`:''}
+  ${a.note?`<p style="color:var(--mute)">${esc(a.note)}</p>`:''}
+  <a class="btn c-wa" style="margin:10px 0 0" target="_blank" rel="noopener" href="${esc(wa(c.telGerant,`Bonjour, je voudrais visiter le ${unitName(u.id)} (${TYPES[u.t][1]}). Quand est-ce possible ?`))}">Je veux le visiter</a></div>`}).join('');
+ return bar('Je cherche un logement')+`<div class="wrap"><div class="q">Logements libres</div>${h}</div>`}
+
+/* ===== ÉCRANS GÉRANT ===== */
+function status(id){const l=S.logs[id];if(!l||!l.statut)return'config';if(l.statut==='libre')return'libre';return S.fac[mois+'_'+id]?'paye':'attente'}
+const ST={paye:'Payé',attente:'À payer',libre:'Libre',config:'À remplir'};
+function gGate(){
+ if(dbTried&&!db)return typeof claude==='undefined'
+  ?`<div class="empty">L'espace gérant s'ouvre dans l'application sécurisée.<br><br><a class="btn c-g" target="_blank" rel="noopener" href="${GERANT_URL}">Ouvrir l'espace gérant</a></div>`
+  :'<div class="empty">Connectez-vous à votre compte pour gérer les loyers.</div>';
+ if(canEdit===false)return'<div class="empty">Cet espace est réservé au gérant.</div>';
+ if(!S.loaded)return'<div class="empty">Chargement…</div>';
+ return''}
+function vGerant(){
+ let att=0,enc=0;UNITS.forEach(u=>{const l=S.logs[u.id];if(l&&l.statut==='occupe')att+=+l.loyer||0;const f=S.fac[mois+'_'+u.id];if(f)enc+=+f.montant||0});
+ const reste=UNITS.filter(u=>status(u.id)==='attente').length,cfg=UNITS.filter(u=>status(u.id)==='config').length;
+ const pbOpen=S.pb.filter(p=>p.etat!=='regle').length;
+ const gate=gGate();
+ return `<div class="gtop"><div class="in">
+  <div class="mrow"><button type="button" data-act="m-prev" aria-label="Mois précédent">‹</button><h1>${esc(moisNom(mois))}</h1><button type="button" data-act="m-next" aria-label="Mois suivant">›</button></div>
+  <div class="meter"><i style="width:${att?Math.min(100,enc/att*100):0}%"></i></div>
+  <div>Encaissé : <span class="big-n">${esc(fcfa(enc))}</span></div><div style="opacity:.85">sur ${esc(fcfa(att))} attendus</div>
+ </div></div>
+ <div class="wrap">${gate||`
+  <div class="msg">${cfg===UNITS.length?'Touchez chaque logement pour le remplir.':reste?`${reste} loyer${reste>1?'s':''} à encaisser. Touchez un logement.`:'Tous les loyers sont encaissés. Bravo !'}</div>
+  <div class="tiles">${UNITS.map(u=>{const s=status(u.id);return `<button type="button" class="tile ${s}" data-act="unit" data-id="${u.id}"><b>${u.id}</b><span>${ST[s]}</span></button>`}).join('')}</div>
+  <div class="legend"><span><i style="background:#1fae5b"></i>Payé</span><span><i style="background:var(--o)"></i>À payer</span><span><i style="background:var(--line)"></i>Libre</span></div>
+  <a class="big c-l" href="#problemes">${I.pb}<span>Problèmes${pbOpen?` <span class="tag u">${pbOpen}</span>`:''}<small>${pbOpen?'À régler':'Aucun en attente'}</small></span></a>
+  <a class="big c-l" href="#reglages">${I.set}<span>Réglages<small>Numéros, lien Wave, adresse</small></span></a>
+  <p style="text-align:center"><a class="link" href="#accueil">Voir l'application des clients</a></p>`}</div>`}
+
+function vProblemes(){const g=gGate();
+ const rows=S.pb.slice().sort((a,b)=>(a.etat==='regle')-(b.etat==='regle')||(b.ts||0)-(a.ts||0));
+ return bar('Problèmes','#gerant')+`<div class="wrap" style="padding-top:16px">${g||`
+  ${rows.map(p=>`<div class="row" style="${p.etat==='regle'?'opacity:.6':''}"><div class="top"><b style="font-size:20px">${esc(p.log)} · ${esc(p.cat)}</b>${p.etat==='regle'?'<span class="tag">Réglé</span>':p.urg?'<span class="tag u">Urgent</span>':''}</div>
+   ${p.desc?`<p>${esc(p.desc)}</p>`:''}<div style="color:var(--mute);font-size:15px">Noté le ${esc(frDate(p.date))}</div>
+   ${p.etat!=='regle'?`<button type="button" class="btn c-g" style="margin:10px 0 8px" data-act="pb-ok" data-id="${esc(p.id)}">✓ C'est réglé</button>
+   <a class="btn c-l" style="margin:0" target="_blank" rel="noopener" href="${esc(wa(S.cfg.telProprio,`Problème – ${unitName(p.log)} : ${p.cat}${p.urg?' (URGENT)':''}\n${p.desc||''}`))}">Prévenir le propriétaire</a>`:''}</div>`).join('')||'<div class="empty">Aucun problème noté.</div>'}
+  <button type="button" class="big c-y" style="margin-top:8px" data-act="pb-new">${I.pb}<span>Noter un problème</span></button>`}</div>`}
+
+function vReglages(){const g=gGate(),c=S.cfg;
+ const f=(k,l,ph,tel)=>`<label for="c-${k}">${l}</label><input id="c-${k}" name="${k}" ${tel?'inputmode="tel"':''} value="${esc(c[k]||'')}" placeholder="${ph}">`;
+ return bar('Réglages','#gerant')+`<div class="wrap">${g||`<form data-form="cfg">
+  ${f('telGerant','Votre numéro WhatsApp (gérant)','77 000 00 00',1)}
+  ${f('telProprio','Numéro WhatsApp du propriétaire','77 000 00 00',1)}
+  ${f('om','Numéro Orange Money','77 000 00 00',1)}
+  ${f('wave','Lien Wave marchand (si vous en avez un)','https://pay.wave.com/m/…')}
+  ${f('adresse',"Adresse de l'immeuble",'Ex. : Sacré-Cœur 3, villa 12')}
+  ${f('societe','Nom de la société','')}
+  <button class="btn c-g" style="margin-top:22px" type="submit">Enregistrer</button></form>`}</div>`}
+
+/* ===== quittance ===== */
 function quittanceTxt(f){const c=S.cfg;return `*${c.societe.toUpperCase()}*
 Quittance de loyer N° ${f.num}
 
@@ -316,254 +322,129 @@ Montant : ${fcfa(f.montant)}
 (${lettres(f.montant)} francs CFA)
 Payé le ${frDate(f.date)} par ${f.mode}
 
-Nous certifions avoir reçu la somme ci-dessus pour le loyer du mois indiqué.
+Nous certifions avoir reçu cette somme pour le loyer du mois indiqué.
 ${c.societe}${c.adresse?' – '+c.adresse:''}, ${c.ville}
 Jërëjëf !`}
-function rappelTxt(id,l){return `Assalamou aleykoum ${l.locataire||''},
-Ici ${S.cfg.societe}. Petit rappel : le loyer de ${moisNom(mois)} pour ${unitName(id)} (${fcfa(l.loyer)}) n'est pas encore réglé.
-Vous pouvez payer par Wave${S.cfg.om?' ou Orange Money au '+S.cfg.om:''}, ou en espèces.
-Jërëjëf !`}
+const quittanceHTML=f=>`<div class="qt"><div class="hd"><div><div class="co2">${esc(S.cfg.societe)}</div><div style="font-size:13px">${esc(S.cfg.adresse||'')} ${esc(S.cfg.ville)}</div></div>
+ <div style="text-align:right"><b>QUITTANCE</b><div style="font-size:13px">N° ${esc(f.num)}</div></div></div>
+ <dl><dt>Locataire</dt><dd>${esc(f.locataire||'-')}</dd><dt>Logement</dt><dd>${esc(unitName(f.logement))}</dd>
+ <dt>Mois</dt><dd style="text-transform:capitalize">${esc(moisNom(f.mois))}</dd><dt>Payé le</dt><dd>${esc(frDate(f.date))} · ${esc(f.mode)}</dd></dl>
+ <div class="amt">${esc(fcfa(f.montant))}</div><div style="font-size:13px;max-width:68%">${esc(lettres(f.montant))} francs CFA</div><div class="stamp">PAYÉ</div></div>`;
+const rappelTxt=(id,l)=>`Assalamou aleykoum ${l.locataire||''},\nIci ${S.cfg.societe}. Petit rappel : le loyer de ${moisNom(mois)} pour le ${unitName(id)} (${fcfa(l.loyer)}) n'est pas encore réglé.\nJërëjëf !`;
 
-/* ---------- quittance (affichage) ---------- */
-function quittanceHTML(f){return `<div class="q">
- <div class="hd"><div><div class="co">${esc(S.cfg.societe)}</div><div class="small">${esc(S.cfg.adresse||'')} ${esc(S.cfg.ville)}</div></div>
- <div style="text-align:right"><div style="font-weight:900">QUITTANCE</div><div class="small">N° ${esc(f.num)}</div></div></div>
- <dl><dt>Locataire</dt><dd>${esc(f.locataire||'-')}</dd>
- <dt>Logement</dt><dd>${esc(unitName(f.logement))} · ${esc(unitType(f.logement))}</dd>
- <dt>Mois</dt><dd style="text-transform:capitalize">${esc(moisNom(f.mois))}</dd>
- <dt>Payé le</dt><dd>${esc(frDate(f.date))} · ${esc(f.mode)}</dd></dl>
- <div class="amt">${esc(fcfa(f.montant))}</div>
- <div class="small" style="max-width:70%">${esc(lettres(f.montant))} francs CFA</div>
- <div class="stamp">PAYÉ</div></div>`}
-
-/* ---------- PUBLIC ---------- */
-function renderPublic(){
- const c=S.cfg;
- $('#contact').textContent=[c.societe,c.adresse,c.ville,c.telGerant?'WhatsApp gérant : '+c.telGerant:''].filter(Boolean).join(' · ');
- const el=$('#dispo');
- const free=UNITS.filter(u=>S.ann[u.id]&&S.ann[u.id].dispo);
- if(!S.annLoaded){el.innerHTML=db===null&&dbTried?`<div class="empty">Pour connaître les logements libres, écrivez au gérant.<br><br><a class="btn wa" target="_blank" rel="noopener" href="${esc(wa(c.telGerant,'Bonjour, avez-vous un logement disponible ?'))}">Demander sur WhatsApp</a></div>`:'<div class="empty">Chargement des disponibilités…</div>';}
- else if(!free.length){el.innerHTML=`<div class="empty">Aucun logement libre pour le moment.<br><br><a class="btn wa" target="_blank" rel="noopener" href="${esc(wa(c.telGerant,'Bonjour, prévenez-moi quand un logement se libère s\'il vous plaît.'))}">Être prévenu sur WhatsApp</a></div>`}
- else el.innerHTML=free.map(u=>{const a=S.ann[u.id];return `<div class="card"><span class="tag">${esc(TYPES[u.t][1])}</span>
-  <h3 style="margin-top:10px">${esc(unitName(u.id))}</h3>
-  ${a.loyer?`<div class="price">${esc(fcfa(a.loyer))}<span class="small muted"> / mois</span></div>`:''}
-  ${a.note?`<p class="muted">${esc(a.note)}</p>`:''}
-  <a class="btn big" style="margin-top:10px" href="#reserver" data-pick="${u.id}">Réserver une visite</a></div>`}).join('');
- // listes déroulantes
- const opts=UNITS.map(u=>`<option value="${u.id}">${esc(unitName(u.id))} · ${esc(TYPES[u.t][1])}</option>`).join('');
- const pl=$('#p-log');if(!pl.options.length)pl.innerHTML='<option value="">Choisir…</option>'+opts;
- const pm=$('#p-mois');if(!pm.options.length)pm.innerHTML=[-1,0,1].map(n=>{const k=shift(curKey(),n);return `<option value="${k}" ${n===0?'selected':''}>${moisNom(k)}</option>`}).join('');
- payHow();
-}
-let dbTried=false;
-function payHow(){const m=$('#p-mode').value,c=S.cfg;
- $('#p-modes').innerHTML=MODES.map(x=>`<button type="button" data-paymode="${x}" class="${x===m?'sel':''}">${x}</button>`).join('');
- let h='';
- if(m==='Wave')h=safeUrl(c.wave)?`Touchez ce bouton pour payer avec Wave, puis revenez ici.<div style="margin-top:10px"><a class="btn" style="background:#1dc3ef;color:#062a35" target="_blank" rel="noopener" href="${esc(safeUrl(c.wave))}">Payer avec Wave</a></div>`:`Envoyez le montant par Wave au <b>${esc(c.telGerant||'numéro du gérant')}</b>.`;
- else if(m==='Orange Money')h=`Composez <b>#144#</b> puis envoyez le montant au <b>${esc(c.om||c.telGerant||'numéro du gérant')}</b>. Notez la référence reçue par SMS.`;
- else if(m==='Free Money')h=`Envoyez le montant par Free Money au <b>${esc(c.free||c.telGerant||'numéro du gérant')}</b>.`;
- else h='Remettez l\'argent au gérant en main propre. Il vous enverra la quittance sur WhatsApp.';
- $('#p-howto').innerHTML=h}
-
-function formProbleme(prefix){const opts=UNITS.map(u=>`<option value="${u.id}">${esc(unitName(u.id))}</option>`).join('');
- return `<label for="${prefix}-log">Logement</label><select id="${prefix}-log" name="log" required><option value="">Choisir…</option>${opts}</select>
- <label for="${prefix}-nom">Votre nom</label><input id="${prefix}-nom" name="nom" required>
- <label for="${prefix}-tel">Téléphone</label><input id="${prefix}-tel" name="tel" inputmode="tel" placeholder="77 000 00 00">
- <label>Type de problème</label><select name="cat" aria-label="Type de problème">${CATS.map(c=>`<option>${c}</option>`).join('')}</select>
- <label><input type="checkbox" name="urg" style="width:28px;min-height:28px;vertical-align:middle"> C'est urgent</label>
- <label for="${prefix}-desc">Expliquez le problème</label><textarea id="${prefix}-desc" name="desc" required placeholder="Ex. : l'eau coule sous l'évier de la cuisine depuis hier."></textarea>
- <div style="margin-top:18px"><button class="big" type="submit">${prefix==='gp'?'Enregistrer':'Envoyer'}</button></div>`}
-function formVisite(prefix){const free=UNITS.filter(u=>S.ann[u.id]&&S.ann[u.id].dispo);const list=free.length?free:UNITS;
- return `<label for="${prefix}-log">Logement souhaité</label><select id="${prefix}-log" name="log"><option value="">Peu importe</option>${list.map(u=>`<option value="${u.id}">${esc(unitName(u.id))} · ${esc(TYPES[u.t][1])}</option>`).join('')}</select>
- <label for="${prefix}-nom">Votre nom</label><input id="${prefix}-nom" name="nom" required>
- <label for="${prefix}-tel">Téléphone</label><input id="${prefix}-tel" name="tel" inputmode="tel" required placeholder="77 000 00 00">
- <label for="${prefix}-date">Jour de visite souhaité</label><input id="${prefix}-date" name="date" type="date" min="${today()}">
- <label for="${prefix}-msg">Message (facultatif)</label><textarea id="${prefix}-msg" name="msg" placeholder="Ex. : je cherche pour janvier, nous sommes 2."></textarea>
- <div style="margin-top:18px"><button class="big" type="submit">${prefix==='gv'?'Enregistrer':'Envoyer ma demande'}</button></div>`}
-
-/* ---------- GÉRANT ---------- */
-function status(id){const l=S.logs[id];if(!l||!l.statut)return'config';if(l.statut==='libre')return'libre';return S.fac[mois+'_'+id]?'paye':'attente'}
-const ST_LBL={paye:'Payé',attente:'À payer',libre:'Libre',config:'À remplir'};
-function renderG(force){
- $('#g-month').textContent=moisNom(mois);
- let att=0,enc=0;
- UNITS.forEach(u=>{const l=S.logs[u.id];if(l&&l.statut==='occupe')att+=+l.loyer||0;const f=S.fac[mois+'_'+u.id];if(f)enc+=+f.montant||0});
- $('#g-enc').textContent=fcfa(enc);$('#g-att').textContent=fcfa(att);
- $('#g-bar').style.width=(att?Math.min(100,enc/att*100):0)+'%';
- document.querySelectorAll('#g-tabs button').forEach(b=>b.classList.toggle('sel',b.dataset.tab===gTab));
- const b=$('#g-body');
- if(gTab==='reglages'&&!force&&b.querySelector('[data-form=cfg]'))return;
- if(canEdit===false){b.innerHTML='<div class="empty">Cet espace est réservé au gérant de Norou Darayni Immo.</div>';return}
- if(db===null&&dbTried){b.innerHTML=typeof claude==='undefined'?'<div class="empty">L\'espace gérant s\'ouvre sur la version sécurisée de l\'application.<br><br><a class="btn" target="_blank" rel="noopener" href="'+GERANT_URL+'">Ouvrir l\'espace gérant</a></div>':'<div class="empty">Connectez-vous à votre compte pour gérer les loyers.</div>';return}
- if(!S.loaded){b.innerHTML='<div class="empty">Chargement…</div>';return}
- if(gTab==='loyers'){
-  const nb=UNITS.filter(u=>status(u.id)==='attente').length;
-  b.innerHTML=`<p class="muted" style="margin:0 0 10px">${nb?`<b style="color:var(--o)">${nb} loyer${nb>1?'s':''} à encaisser.</b> `:'<b>Tous les loyers sont encaissés.</b> '}Touchez un logement.</p>
-  <div class="tiles">${UNITS.map(u=>{const s=status(u.id),l=S.logs[u.id]||{};
-   return `<button type="button" class="tile t-${s}" data-act="unit" data-id="${u.id}"><div class="id">${u.id}</div>
-   <div class="who">${esc(s==='libre'?TYPES[u.t][1]:l.locataire||TYPES[u.t][1])}</div>
-   <span class="st">${ST_LBL[s]}</span></button>`}).join('')}</div>
-  <h3 style="margin:26px 0 10px">Quittances de ${esc(moisNom(mois))}</h3>
-  <div class="list">${Object.values(S.fac).filter(f=>f.mois===mois).sort((a,b)=>a.logement<b.logement?-1:1).map(f=>`<div class="row"><div class="top"><b>${esc(f.logement)} · ${esc(f.locataire||'')}</b><span>${esc(fcfa(f.montant))}</span></div><div class="small muted">${esc(frDate(f.date))} · ${esc(f.mode)} · N° ${esc(f.num)}</div></div>`).join('')||'<div class="empty">Aucune quittance ce mois-ci.</div>'}</div>`;
- }
- else if(gTab==='pb'){
-  const rows=S.pb.slice().sort((a,b)=>(a.etat==='regle')-(b.etat==='regle')||(b.ts||0)-(a.ts||0));
-  b.innerHTML=`<button class="big y" type="button" data-act="pb-new">+ Noter un problème</button>
-  <div class="list" style="margin-top:14px">${rows.map(p=>`<div class="row"><div class="top"><b>${esc(p.log)} · ${esc(p.cat)}</b>
-   <span class="tag ${p.urg&&p.etat!=='regle'?'urg':''}">${p.etat==='regle'?'Réglé':p.etat==='cours'?'En cours':p.urg?'Urgent':'Nouveau'}</span></div>
-   <p>${esc(p.desc)}</p><div class="small muted">${esc(p.nom||'')} ${esc(p.tel||'')} · ${esc(frDate(p.date))}</div>
-   <div class="acts">${p.etat!=='cours'&&p.etat!=='regle'?`<button type="button" class="ghost" data-act="pb-etat" data-id="${esc(p.id)}" data-e="cours">En cours</button>`:''}
-   ${p.etat!=='regle'?`<button type="button" data-act="pb-etat" data-id="${esc(p.id)}" data-e="regle">✓ Réglé</button>`:''}
-   <a class="btn wa" target="_blank" rel="noopener" href="${esc(wa(S.cfg.telProprio,`Problème signalé – ${unitName(p.log)}\n${p.cat}${p.urg?' (URGENT)':''}\n${p.desc}\nSignalé par ${p.nom||'-'} ${p.tel||''} le ${frDate(p.date)}`))}">Prévenir le propriétaire</a></div></div>`).join('')||'<div class="empty">Aucun problème signalé.</div>'}</div>`;
- }
- else if(gTab==='visites'){
-  const rows=S.vis.slice().sort((a,b)=>(a.etat==='fait')-(b.etat==='fait')||(b.ts||0)-(a.ts||0));
-  b.innerHTML=`<button class="big y" type="button" data-act="vis-new">+ Noter une demande de visite</button>
-  <div class="list" style="margin-top:14px">${rows.map(v=>`<div class="row"><div class="top"><b>${esc(v.nom)}</b><span class="tag">${v.etat==='fait'?'Traitée':'À rappeler'}</span></div>
-   <div>${esc(v.log?unitName(v.log):'Peu importe')}${v.date?' · visite le '+esc(frDate(v.date)):''}</div>${v.msg?`<p class="muted">${esc(v.msg)}</p>`:''}
-   <div class="acts"><a class="btn wa" target="_blank" rel="noopener" href="${esc(wa(v.tel,`Bonjour ${v.nom}, ici ${S.cfg.societe}. Merci pour votre demande de visite. Quand êtes-vous disponible ?`))}">WhatsApp ${esc(v.tel)}</a>
-   ${v.etat!=='fait'?`<button type="button" class="ghost" data-act="vis-fait" data-id="${esc(v.id)}">✓ Traitée</button>`:`<button type="button" class="ghost" data-act="vis-del" data-id="${esc(v.id)}">Effacer</button>`}</div></div>`).join('')||'<div class="empty">Aucune demande de visite.</div>'}</div>`;
- }
- else{
-  const c=S.cfg;
-  b.innerHTML=`<form data-form="cfg">
-   <label for="c-soc">Nom de la société</label><input id="c-soc" name="societe" value="${esc(c.societe)}">
-   <label for="c-adr">Adresse de l'immeuble</label><input id="c-adr" name="adresse" value="${esc(c.adresse)}" placeholder="Ex. : Cité Keur Gorgui, villa 12">
-   <label for="c-vil">Ville</label><input id="c-vil" name="ville" value="${esc(c.ville)}">
-   <label for="c-tg">WhatsApp du gérant</label><input id="c-tg" name="telGerant" inputmode="tel" value="${esc(c.telGerant)}" placeholder="77 000 00 00">
-   <label for="c-tp">WhatsApp du propriétaire</label><input id="c-tp" name="telProprio" inputmode="tel" value="${esc(c.telProprio)}">
-   <label for="c-wv">Lien de paiement Wave (marchand)</label><input id="c-wv" name="wave" value="${esc(c.wave)}" placeholder="https://pay.wave.com/m/…">
-   <label for="c-om">Numéro Orange Money</label><input id="c-om" name="om" inputmode="tel" value="${esc(c.om)}">
-   <label for="c-fm">Numéro Free Money</label><input id="c-fm" name="free" inputmode="tel" value="${esc(c.free)}">
-   <div style="margin-top:18px"><button class="big" type="submit">Enregistrer</button></div></form>`;
- }
-}
-
+/* fenêtre d'un logement : payé en 2 touches */
 function sheetUnit(id){const l=S.logs[id]||{},s=status(id),f=S.fac[mois+'_'+id];
- let h=`<h2>${esc(unitName(id))}</h2><p class="muted">${esc(unitType(id))}${l.repere?' · '+esc(l.repere):''}</p>`;
- if(s==='config'){h+=`<div class="note">Ce logement n'est pas encore rempli. Indiquez le locataire et le loyer, ou mettez-le en location.</div>
-  <div class="stack2"><button class="big" type="button" data-act="edit" data-id="${id}">Remplir le locataire</button><button class="big ghost" type="button" data-act="libre" data-id="${id}">Il est libre (à louer)</button></div>`}
- else if(s==='libre'){h+=`<div class="note">Ce logement est affiché comme <b>libre</b> sur la page publique${l.loyer?' à '+esc(fcfa(l.loyer)):''}.</div>
-  <div class="stack2"><button class="big" type="button" data-act="edit" data-id="${id}">Nouveau locataire</button><button class="big ghost" type="button" data-act="annonce" data-id="${id}">Modifier l'annonce</button></div>`}
- else{h+=`<div class="row" style="margin-top:12px"><div class="top"><b style="font-size:20px">${esc(l.locataire||'-')}</b><span class="price" style="font-weight:900">${esc(fcfa(l.loyer))}</span></div>
-  ${l.tel?`<div class="small muted">Tél. ${esc(l.tel)}</div>`:''}</div>`;
-  if(f){h+=quittanceHTML(f)+`<div class="stack2"><a class="btn big wa" target="_blank" rel="noopener" href="${esc(wa(l.tel||f.tel,quittanceTxt(f)))}">Envoyer la quittance sur WhatsApp</a>
-   <button class="ghost" type="button" data-act="copy" data-id="${esc(f.id)}">Copier le texte</button>
-   <button class="ghost" type="button" data-act="annul" data-id="${esc(f.id)}">Annuler ce paiement</button></div>`}
-  else{h+=`<div class="stack2"><button class="big" type="button" data-act="paid" data-id="${id}">✓ ${esc((l.locataire||'').split(' ')[0]||'Il')} a payé ${esc(moisNom(mois).split(' ')[0])}</button>
-   <a class="btn ghost" target="_blank" rel="noopener" href="${esc(wa(l.tel,rappelTxt(id,l)))}">Envoyer un rappel poli</a></div>`}
-  h+=`<div class="stack2"><button class="ghost" type="button" data-act="edit" data-id="${id}">Modifier le locataire ou le loyer</button>
-   <button class="ghost" type="button" data-act="depart" data-id="${id}">Le locataire est parti</button></div>`;
-  const hist=Object.values(S.fac).filter(x=>x.logement===id).sort((a,b)=>a.mois<b.mois?1:-1).slice(0,6);
-  if(hist.length)h+=`<h3 style="margin-top:20px">Derniers paiements</h3><div class="list" style="margin-top:8px">${hist.map(x=>`<div class="row"><div class="top"><span style="text-transform:capitalize">${esc(moisNom(x.mois))}</span><b>${esc(fcfa(x.montant))}</b></div><div class="small muted">${esc(x.mode)} · ${esc(frDate(x.date))}</div></div>`).join('')}</div>`;
- }
- sheet(h)}
+ const title=esc(unitName(id));
+ if(s==='config')return sheet(title,`<p style="color:var(--mute)">${esc(unitType(id))}</p><div class="q" style="font-size:24px">Ce logement est-il loué ?</div>
+  <button type="button" class="big c-g" data-act="edit" data-id="${id}">Oui, il y a un locataire</button>
+  <button type="button" class="big c-l" data-act="libre" data-id="${id}">Non, il est libre</button>`);
+ if(s==='libre')return sheet(title,`<div class="note">Il est affiché comme <b>libre</b> pour les clients${l.loyer?' à '+esc(fcfa(l.loyer)):''}.</div>
+  <button type="button" class="big c-g" data-act="edit" data-id="${id}">Un locataire arrive</button>
+  <button type="button" class="big c-l" data-act="libre" data-id="${id}">Changer le prix</button>`);
+ const who=`<div class="note"><b style="font-size:22px">${esc(l.locataire||'-')}</b><br>${esc(fcfa(l.loyer))} par mois</div>`;
+ const more=`<details><summary>Autres actions</summary>
+  ${s==='attente'?`<a class="btn c-l" target="_blank" rel="noopener" href="${esc(wa(l.tel,rappelTxt(id,l)))}">Envoyer un rappel</a>`:''}
+  <button type="button" class="btn c-l" data-act="edit" data-id="${id}">Changer le locataire ou le loyer</button>
+  <button type="button" class="btn c-l" data-act="depart" data-id="${id}">Le locataire est parti</button>
+  ${f?`<button type="button" class="btn c-l" data-act="annul" data-id="${esc(f.id)}">Annuler ce paiement</button>`:''}</details>`;
+ if(f)return sheet(title,`${quittanceHTML(f)}${waBtn(wa(l.tel||f.tel,quittanceTxt(f)),'Renvoyer la quittance')}${more}`);
+ sheet(title,`${who}<div class="q" style="font-size:24px">A-t-il payé ${esc(moisNom(mois).split(' ')[0])} ? Comment ?</div>
+  <div class="grid2">
+   <button type="button" class="pick" style="background:var(--wave);color:#04303c;border-color:var(--wave)" data-act="mode" data-id="${id}" data-m="Wave">${I.phone}<b style="font-size:20px">Wave</b></button>
+   <button type="button" class="pick" style="background:var(--o);color:#fff;border-color:var(--o)" data-act="mode" data-id="${id}" data-m="Orange Money">${I.phone}<b style="font-size:20px">Orange Money</b></button>
+   <button type="button" class="pick" data-act="mode" data-id="${id}" data-m="Espèces">${I.cash}<b style="font-size:20px">Espèces</b></button>
+   <button type="button" class="pick" data-act="mode" data-id="${id}" data-m="Free Money">${I.phone}<b style="font-size:20px">Free Money</b></button></div>
+  <div id="mt-box" style="margin-top:8px"><button type="button" class="link" data-act="mt-show" data-id="${id}">Il a payé un autre montant ?</button></div>
+  ${more}`)}
 
 function sheetEdit(id,libre){const l=S.logs[id]||{};const nouveau=l.statut!=='occupe';
- sheet(`<h2>${esc(unitName(id))}</h2><form data-form="${libre?'annonce':'log'}" data-id="${id}">
- ${libre?`<p class="muted">Ce que verront les visiteurs sur la page publique.</p>`:`
- <label for="e-loc">Nom du locataire</label><input id="e-loc" name="locataire" required value="${nouveau?'':esc(l.locataire)}">
- <label for="e-tel">Téléphone WhatsApp</label><input id="e-tel" name="tel" inputmode="tel" value="${nouveau?'':esc(l.tel)}" placeholder="77 000 00 00">`}
- <label for="e-loy">Loyer mensuel (FCFA)</label><input id="e-loy" name="loyer" inputmode="numeric" required value="${esc(l.loyer||'')}" placeholder="Ex. : 150000">
- ${libre?`<label for="e-note">Description (facultatif)</label><textarea id="e-note" name="note" placeholder="Ex. : 2e étage, carrelé, compteur Woyofal individuel.">${esc(l.note||'')}</textarea>`:`
- <label for="e-cau">Caution (FCFA)</label><input id="e-cau" name="caution" inputmode="numeric" value="${nouveau?'':esc(l.caution||'')}">
- <label for="e-ent">Date d'entrée</label><input id="e-ent" name="entree" type="date" value="${nouveau?today():esc(l.entree||'')}">`}
- <label for="e-rep">Repère (facultatif)</label><input id="e-rep" name="repere" value="${esc(l.repere||'')}" placeholder="Ex. : 1er étage, à gauche">
- <div style="margin-top:18px"><button class="big" type="submit">${libre?'Mettre en location':'Enregistrer'}</button></div></form>`)}
+ sheet(esc(unitName(id)),`<form data-form="${libre?'annonce':'log'}" data-id="${id}">
+ ${libre?`<label for="e-loy">Prix du loyer (FCFA)</label><input id="e-loy" name="loyer" inputmode="numeric" required value="${esc(l.loyer||'')}" placeholder="Ex. : 150000">
+  <label for="e-note">Petite description (facultatif)</label><textarea id="e-note" name="note" placeholder="Ex. : 2e étage, carrelé, compteur Woyofal.">${esc(l.note||'')}</textarea>`
+ :`<label for="e-loc">Nom du locataire</label><input id="e-loc" name="locataire" required value="${nouveau?'':esc(l.locataire)}">
+  <label for="e-tel">Son numéro WhatsApp</label><input id="e-tel" name="tel" inputmode="tel" value="${nouveau?'':esc(l.tel)}" placeholder="77 000 00 00">
+  <label for="e-loy">Loyer par mois (FCFA)</label><input id="e-loy" name="loyer" inputmode="numeric" required value="${esc(l.loyer||'')}" placeholder="Ex. : 150000">`}
+ <button class="btn c-g" style="margin-top:22px" type="submit">${libre?'Afficher comme libre':'Enregistrer'}</button></form>`)}
 
-function sheetModes(id){const l=S.logs[id]||{};
- sheet(`<h2>Comment a-t-il payé ?</h2><p class="muted">${esc(l.locataire||'')} · ${esc(unitName(id))} · <span style="text-transform:capitalize">${esc(moisNom(mois))}</span></p>
- <label for="m-mt">Montant reçu (FCFA)</label><input id="m-mt" inputmode="numeric" value="${esc(l.loyer||'')}">
- <div class="modes">${MODES.map(m=>`<button type="button" data-act="mode" data-id="${id}" data-m="${m}">${m}</button>`).join('')}</div>`)}
-
-async function createFac(id,mode){const l=S.logs[id]||{};const mt=+String($('#m-mt').value).replace(/\D/g,'')||+l.loyer||0;
+async function createFac(id,mode){const l=S.logs[id]||{};const box=$('#mt-in');const mt=box&&digits(box.value)||+l.loyer||0;
  if(!mt){toast('Indiquez le montant.');return}
  const fid=mois+'_'+id;const f={num:mois.replace('-','')+'-'+id,logement:id,locataire:l.locataire||'',tel:l.tel||'',montant:mt,mois,mode,date:today(),ts:Date.now()};
- if(await save(()=>db.doc('factures/'+fid).set(f))){S.fac[fid]={...f,id:fid};renderG();
-  sheet(`<h2>Quittance prête</h2><p class="muted">Touchez le bouton vert : WhatsApp s'ouvre avec la quittance, il suffit d'appuyer sur Envoyer.</p>
-  ${quittanceHTML(f)}<div class="stack2"><a class="btn big wa" target="_blank" rel="noopener" href="${esc(wa(l.tel,quittanceTxt(f)))}">Envoyer sur WhatsApp</a>
-  <button class="ghost" type="button" data-act="copy" data-id="${fid}">Copier le texte</button><button class="ghost" type="button" data-act="close">Terminé</button></div>`)}}
+ if(await save(()=>db.doc('factures/'+fid).set(f))){S.fac[fid]={...f,id:fid};render();
+  sheet('Quittance prête',`${quittanceHTML(f)}${waBtn(wa(l.tel,quittanceTxt(f)),'Envoyer sur WhatsApp')}
+  <p style="color:var(--mute)">WhatsApp s'ouvre avec la quittance. Appuyez sur Envoyer.</p>`)}}
 
-function confirmSheet(msg,act,id,label){sheet(`<h2>${esc(msg)}</h2><div class="stack2"><button class="big red" type="button" data-act="${act}" data-id="${esc(id)}">${esc(label)}</button><button class="big ghost" type="button" data-act="close">Non, retour</button></div>`)}
+function confirmSheet(msg,act,id,label){sheet(esc(msg),`<button class="big c-r" type="button" data-act="${act}" data-id="${esc(id)}">${esc(label)}</button><button class="big c-l" type="button" data-act="close">Non, retour</button>`)}
 
-/* ---------- événements ---------- */
+/* ===== routage ===== */
+const VIEWS={accueil:vAccueil,payer:vPayer,probleme:vProbleme,louer:vLouer,gerant:vGerant,problemes:vProblemes,reglages:vReglages};
+let view='accueil';
+function render(){const a=document.activeElement;if(a&&$('#app').contains(a)&&/INPUT|TEXTAREA/.test(a.tagName))return;$('#app').innerHTML=VIEWS[view]()}
+function route(){const h=location.hash.slice(1);view=VIEWS[h]?h:(canEdit===true?'gerant':'accueil');W={};closeSheet();$('#app').innerHTML=VIEWS[view]();window.scrollTo(0,0)}
+addEventListener('hashchange',route);
+
+/* ===== événements ===== */
 document.addEventListener('click',async e=>{
- const pk=e.target.closest('[data-pick]');if(pk){setTimeout(()=>{const s=$('#rv-log');if(s)s.value=pk.dataset.pick},50)}
- const pm=e.target.closest('[data-paymode]');if(pm){$('#p-mode').value=pm.dataset.paymode;payHow();return}
- const tb=e.target.closest('[data-tab]');if(tb){gTab=tb.dataset.tab;renderG(true);return}
  const a=e.target.closest('[data-act]');if(!a)return;
- const id=a.dataset.id,act=a.dataset.act;
- if(act==='close')closeSheet();
- else if(act==='m-prev'){mois=shift(mois,-1);renderG()}
- else if(act==='m-next'){mois=shift(mois,1);renderG()}
- else if(act==='unit')sheetUnit(id);
- else if(act==='paid')sheetModes(id);
- else if(act==='mode')createFac(id,a.dataset.m);
- else if(act==='edit')sheetEdit(id,false);
- else if(act==='libre'||act==='annonce')sheetEdit(id,true);
- else if(act==='depart')confirmSheet('Le locataire est parti ? Le logement sera affiché comme libre.','depart-ok',id,'Oui, il est parti');
- else if(act==='depart-ok')sheetEdit(id,true);
- else if(act==='annul')confirmSheet('Annuler ce paiement et sa quittance ?','annul-ok',id,'Oui, annuler');
- else if(act==='annul-ok'){if(await save(()=>db.doc('factures/'+id).delete(),'Paiement annulé.')){delete S.fac[id];renderG();closeSheet()}}
- else if(act==='copy'){const f=S.fac[id];try{await navigator.clipboard.writeText(quittanceTxt(f));toast('Texte copié.')}catch{toast('Copie impossible sur ce téléphone.')}}
- else if(act==='pb-new')sheet(`<h2>Noter un problème</h2><form data-form="pb-gerant">${formProbleme('gp')}</form>`);
- else if(act==='vis-new')sheet(`<h2>Demande de visite</h2><form data-form="vis-gerant">${formVisite('gv')}</form>`);
- else if(act==='pb-etat'){await save(()=>db.doc('signalements/'+id).update({etat:a.dataset.e}),a.dataset.e==='regle'?'Problème réglé.':'Noté en cours.')}
- else if(act==='vis-fait'){await save(()=>db.doc('visites/'+id).update({etat:'fait'}),'Demande traitée.')}
- else if(act==='vis-del'){await save(()=>db.doc('visites/'+id).delete(),'Demande effacée.')}
+ const id=a.dataset.id,act=a.dataset.act,re=()=>{$('#app').innerHTML=VIEWS[view]();window.scrollTo(0,0)};
+ switch(act){
+  case'close':closeSheet();break;
+  case'p-log':case's-log':W.log=id;mem.set('ndi-log',id);re();break;
+  case'p-forget':mem.set('ndi-log','');re();break;
+  case'p-mode':W.mode=a.dataset.m;re();break;
+  case's-cat':W.cat=a.dataset.c;re();break;
+  case's-urg':{const d=$('#s-desc').value;W.urg=a.dataset.u==='1';re();$('#s-desc').value=d;$('#s-desc').dispatchEvent(new Event('input',{bubbles:true}));break}
+  case'm-prev':mois=shift(mois,-1);re();break;
+  case'm-next':mois=shift(mois,1);re();break;
+  case'unit':sheetUnit(id);break;
+  case'mt-show':$('#mt-box').innerHTML=`<label for="mt-in">Montant reçu (FCFA)</label><input id="mt-in" inputmode="numeric" value="${esc((S.logs[id]||{}).loyer||'')}"><p style="color:var(--mute);font-size:15px">Puis touchez Wave, Orange Money, Espèces ou Free Money au-dessus.</p>`;$('#mt-in').focus();break;
+  case'mode':createFac(id,a.dataset.m);break;
+  case'edit':sheetEdit(id,false);break;
+  case'libre':sheetEdit(id,true);break;
+  case'depart':confirmSheet('Le locataire est parti ?','depart-ok',id,'Oui, il est parti');break;
+  case'depart-ok':sheetEdit(id,true);break;
+  case'annul':confirmSheet('Annuler ce paiement ?','annul-ok',id,'Oui, annuler');break;
+  case'annul-ok':if(await save(()=>db.doc('factures/'+id).delete(),'Paiement annulé.')){delete S.fac[id];closeSheet();render()}break;
+  case'pb-ok':await save(()=>db.doc('signalements/'+id).update({etat:'regle'}),'Problème réglé.');break;
+  case'pb-new':W.np={};sheetPb();break;
+  case'np-log':W.np.log=id;sheetPb();break;
+  case'np-cat':W.np.cat=a.dataset.c;sheetPb();break;
+  case'np-save':{const p={log:W.np.log,cat:W.np.cat,desc:($('#np-desc').value||'').trim(),urg:false,nom:'',tel:'',etat:'nouveau',date:today(),ts:Date.now()};
+   if(await save(()=>db.collection('signalements').add(p),'Problème noté.'))closeSheet();break}
+ }
+});
+function sheetPb(){const n=W.np;
+ if(!n.log)return sheet('Quel logement ?',unitPicker('np-log'));
+ if(!n.cat)return sheet('Quel problème ?',`<div class="grid2">${PBS.map(([k,l])=>`<button type="button" class="pick" data-act="np-cat" data-c="${l}">${I[k]}<span style="font-size:17px;color:var(--ink)">${l}</span></button>`).join('')}</div>`);
+ sheet(`${esc(n.cat)} au ${esc(n.log)}`,`<label for="np-desc">Détails (facultatif)</label><textarea id="np-desc"></textarea><button type="button" class="btn c-g" style="margin-top:16px" data-act="np-save">Enregistrer</button>`)}
+
+document.addEventListener('submit',async e=>{const f=e.target,k=f.dataset.form;if(!k)return;e.preventDefault();const d=Object.fromEntries(new FormData(f).entries());
+ if(k==='log'){const id=f.dataset.id;const l={...(S.logs[id]||{}),locataire:d.locataire.trim(),tel:d.tel.trim(),loyer:digits(d.loyer),statut:'occupe'};
+  if(await save(async()=>{await db.doc('logements/'+id).set(l);await db.doc('annonces/'+id).set({dispo:false})},'Enregistré.')){S.logs[id]=l;S.ann[id]={dispo:false};closeSheet();render()}}
+ else if(k==='annonce'){const id=f.dataset.id;const l={...(S.logs[id]||{}),locataire:'',tel:'',loyer:digits(d.loyer),note:d.note.trim(),statut:'libre'};const an={dispo:true,loyer:l.loyer,note:l.note};
+  if(await save(async()=>{await db.doc('logements/'+id).set(l);await db.doc('annonces/'+id).set(an)},'Affiché comme libre.')){S.logs[id]=l;S.ann[id]=an;closeSheet();render()}}
+ else if(k==='cfg'){const n={...S.cfg,...d};if(await save(()=>db.doc('config/general').set(n),'Réglages enregistrés.')){S.cfg=n;location.hash='gerant'}}
 });
 
-const fd=f=>Object.fromEntries(new FormData(f).entries());
-const digits=v=>+String(v||'').replace(/\D/g,'')||0;
-document.addEventListener('submit',async e=>{const f=e.target,k=f.dataset.form;if(!k)return;e.preventDefault();const d=fd(f);const c=S.cfg;
- const out=html=>`<div class="note" style="margin-top:16px"><p><b>Dernière étape :</b> touchez le bouton vert, WhatsApp s'ouvre avec votre message déjà écrit. Appuyez simplement sur Envoyer.</p>${html}</div>`;
- if(k==='payer'){
-  const t=`Bonjour, ici ${d.nom} (${unitName(d.log)}).\nJ'ai payé le loyer de ${moisNom(d.mois)} : ${fcfa(digits(d.mt))} par ${d.mode}.${d.ref?'\nRéférence : '+d.ref:''}\nMerci de m'envoyer la quittance. Jërëjëf !`;
-  $('#p-out').innerHTML=out(`<a class="btn big wa" target="_blank" rel="noopener" href="${esc(wa(c.telGerant,t))}">Envoyer au gérant sur WhatsApp</a>`);$('#p-out').scrollIntoView({behavior:'smooth'})}
- else if(k==='signal-public'){
-  const t=`Problème – ${unitName(d.log)}${d.urg?' (URGENT)':''}\n${d.cat}\n${d.desc}\n\nSignalé par ${d.nom} ${d.tel||''}`;
-  $('#s-out').innerHTML=out(`<a class="btn big wa" target="_blank" rel="noopener" href="${esc(wa(c.telGerant,t))}">Envoyer au gérant</a>${c.telProprio?`<a class="btn big ghost" style="margin-top:10px" target="_blank" rel="noopener" href="${esc(wa(c.telProprio,t))}">Envoyer aussi au propriétaire</a>`:''}`);$('#s-out').scrollIntoView({behavior:'smooth'})}
- else if(k==='resa-public'){
-  const t=`Bonjour ${c.societe}, je souhaite visiter ${d.log?unitName(d.log):'un logement disponible'}.\nNom : ${d.nom}\nTél : ${d.tel}${d.date?'\nJour souhaité : '+frDate(d.date):''}${d.msg?'\n'+d.msg:''}`;
-  $('#r-out').innerHTML=out(`<a class="btn big wa" target="_blank" rel="noopener" href="${esc(wa(c.telGerant,t))}">Envoyer ma demande sur WhatsApp</a>`);$('#r-out').scrollIntoView({behavior:'smooth'})}
- else if(k==='log'){const id=f.dataset.id;const prev=S.logs[id]||{};
-  const l={...prev,locataire:d.locataire.trim(),tel:d.tel.trim(),loyer:digits(d.loyer),caution:digits(d.caution),entree:d.entree||'',repere:d.repere.trim(),statut:'occupe'};
-  if(await save(async()=>{await db.doc('logements/'+id).set(l);await db.doc('annonces/'+id).set({dispo:false})},'Enregistré.')){S.logs[id]=l;S.ann[id]={dispo:false};renderG();renderPublic();sheetUnit(id)}}
- else if(k==='annonce'){const id=f.dataset.id;const prev=S.logs[id]||{};
-  const l={...prev,locataire:'',tel:'',caution:0,entree:'',loyer:digits(d.loyer),note:d.note.trim(),repere:d.repere.trim(),statut:'libre'};
-  const an={dispo:true,loyer:l.loyer,note:l.note};
-  if(await save(async()=>{await db.doc('logements/'+id).set(l);await db.doc('annonces/'+id).set(an)},'Affiché comme libre sur la page publique.')){S.logs[id]=l;S.ann[id]=an;renderG();renderPublic();closeSheet()}}
- else if(k==='cfg'){const n={...CONFIG,...d};
-  if(await save(()=>db.doc('config/general').set(n),'Réglages enregistrés.')){S.cfg=n;renderPublic()}}
- else if(k==='pb-gerant'){const p={log:d.log,nom:d.nom,tel:d.tel||'',cat:d.cat,urg:!!d.urg,desc:d.desc,etat:'nouveau',date:today(),ts:Date.now()};
-  if(await save(()=>db.collection('signalements').add(p),'Problème noté.'))closeSheet()}
- else if(k==='vis-gerant'){const v={log:d.log,nom:d.nom,tel:d.tel,date:d.date||'',msg:d.msg||'',etat:'nouveau',ts:Date.now()};
-  if(await save(()=>db.collection('visites').add(v),'Demande notée.'))closeSheet()}
-});
-
-/* ---------- données ---------- */
-$('#f-sig').innerHTML=formProbleme('sg');
-$('#f-res').innerHTML=formVisite('rv');
-renderPublic();route();
-
+/* ===== données ===== */
+route();
 (async()=>{
  try{db=typeof claude==='undefined'?null:await claude.use('db')}catch{db=null}
  dbTried=true;
- try{const u=await claude.use('user');if(u&&u.canEdit){const r=await u.canEdit();canEdit=r===true?true:r===false?false:null}}catch{}
- if(!db){renderPublic();renderG();return}
- const timer=setTimeout(()=>{if(!S.annLoaded){S.annLoaded=true;renderPublic()}if(!S.loaded){$('#g-body').innerHTML='<div class="empty">Les données ne répondent pas encore. Vérifiez votre connexion internet.</div>'}},10000);
- db.doc('config/general').onSnapshot(s=>{if(s.exists){S.cfg={...CONFIG,...s.data()};renderPublic();if(gTab!=='reglages')renderG()}},()=>{});
- db.collection('annonces').onSnapshot(s=>{S.ann={};s.docs.forEach(d=>S.ann[d.id]=d.data());if(!s.metadata.fromCache)S.annLoaded=true;
-  const f=$('#f-res');if(!f.contains(document.activeElement)&&!$('#rv-nom').value)f.innerHTML=formVisite('rv');renderPublic()},()=>{S.annLoaded=true;renderPublic()});
- if(canEdit===false){renderG();return}
- let got=0;const done=()=>{if(++got>=2){S.loaded=true;clearTimeout(timer)}renderG()};
- const once=fn=>{let first=true;return s=>{fn(s);if(first){first=false;done()}else renderG()}};
- const fail=()=>{S.loaded=true;renderG()};
+ try{const u=db&&await claude.use('user');if(u&&u.canEdit){const r=await u.canEdit();canEdit=r===true?true:r===false?false:null}}catch{}
+ if(canEdit===true&&!location.hash)return route(),load();
+ if(!db){render();return}
+ load()})();
+function load(){
+ const timer=setTimeout(()=>{S.annLoaded=true;if(!S.loaded){S.loaded=true}render()},10000);
+ db.doc('config/general').onSnapshot(s=>{if(s.exists){S.cfg={...CONFIG,...s.data()};if(view!=='reglages')render()}},()=>{});
+ db.collection('annonces').onSnapshot(s=>{S.ann={};s.docs.forEach(d=>S.ann[d.id]=d.data());if(!s.metadata.fromCache)S.annLoaded=true;render()},()=>{S.annLoaded=true;render()});
+ if(canEdit===false){render();return}
+ let got=0;const once=fn=>{let first=true;return s=>{fn(s);if(first){first=false;if(++got>=2){S.loaded=true;clearTimeout(timer)}}render()}};
+ const fail=()=>{S.loaded=true;render()};
  db.collection('logements').onSnapshot(once(s=>{S.logs={};s.docs.forEach(d=>S.logs[d.id]=d.data())}),fail);
  db.collection('factures').onSnapshot(once(s=>{S.fac={};s.docs.forEach(d=>S.fac[d.id]={...d.data(),id:d.id})}),fail);
- db.collection('signalements').onSnapshot(s=>{S.pb=s.docs.map(d=>({...d.data(),id:d.id}));renderG()},()=>{});
- db.collection('visites').onSnapshot(s=>{S.vis=s.docs.map(d=>({...d.data(),id:d.id}));renderG()},()=>{});
-})();
+ db.collection('signalements').onSnapshot(s=>{S.pb=s.docs.map(d=>({...d.data(),id:d.id}));render()},()=>{});
+}
 }
 </script>
 </body>
