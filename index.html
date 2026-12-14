@@ -43,7 +43,8 @@ button,input,textarea{font:inherit}
 .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .pick{min-height:104px;border-radius:20px;border:3px solid var(--line);background:var(--card);color:var(--ink);font-weight:900;cursor:pointer;padding:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center}
-.pick b{font-size:30px;line-height:1}.pick span{font-size:15px;color:var(--mute)}
+.pick b{font-size:30px;line-height:1}.pick span{font-size:15px;color:var(--mute);line-height:1.15;overflow-wrap:break-word;max-width:100%}
+.grid3 .pick{padding:8px 4px}.grid3 .pick span{font-size:13px;color:var(--ink);font-weight:800}
 .pick svg{width:40px;height:40px}
 .pick.sel{border-color:var(--g);background:var(--gl)}
 .note{background:var(--gl);border-radius:18px;padding:16px;margin:10px 0 16px;font-size:19px}
@@ -209,7 +210,7 @@ function closeSheet(){$('#sheet').classList.remove('on');$('#ov').classList.remo
 /* ===== morceaux ===== */
 const bar=(title,back='#')=>`<div class="bar"><div class="in"><a class="back" href="${back}">‹ Retour</a><span class="t">${title}</span></div></div>`;
 const steps=(n,of)=>`<div class="steps" aria-label="Étape ${n} sur ${of}">${Array.from({length:of},(_,i)=>`<i class="${i<n?'on':''}"></i>`).join('')}</div>`;
-const unitPicker=(act,pub)=>`<div class="grid3">${UNITS.map(u=>`<button type="button" class="pick" data-act="${act}" data-id="${u.id}"><b>${u.id}</b><span>${esc(pub&&S.noms[u.id]||TYPES[u.t][0])}</span></button>`).join('')}</div>`;
+const unitPicker=(act,pub)=>`<div class="grid3">${UNITS.map(u=>`<button type="button" class="pick" data-act="${act}" data-id="${u.id}"><b>${u.id}</b><span>${esc(pub&&S.noms[u.id]||({f3:'Appart.',st:'Studio',bt:'Boutique'})[u.t])}</span></button>`).join('')}</div>`;
 const qui=id=>S.noms[id]?`${S.noms[id]} (${id})`:unitName(id);
 /* bouton final côté client : enregistre la demande, et ouvre WhatsApp si le numéro du gérant est connu */
 const DM={};
