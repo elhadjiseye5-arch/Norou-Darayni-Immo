@@ -242,6 +242,8 @@ nav.bottom svg{width:26px;height:26px}
 /* Réglages par défaut (visibles même sans connexion). Le gérant peut les changer dans Réglages. */
 const CONFIG={societe:'Norou Darayni Immo',ville:'Dakar',adresse:'',telGerant:'',telProprio:'',wave:'',om:'',free:''};
 
+const GERANT_URL='https://claude.ai/artifact/CCEBDS7hfr6XypVjXKEFoL';
+
 const UNITS=[
  {id:'A1',t:'f3'},{id:'A2',t:'f3'},{id:'A3',t:'f3'},
  {id:'S1',t:'st'},{id:'S2',t:'st'},{id:'S3',t:'st'},{id:'S4',t:'st'},{id:'S5',t:'st'},
@@ -392,7 +394,7 @@ function renderG(force){
  const b=$('#g-body');
  if(gTab==='reglages'&&!force&&b.querySelector('[data-form=cfg]'))return;
  if(canEdit===false){b.innerHTML='<div class="empty">Cet espace est réservé au gérant de Norou Darayni Immo.</div>';return}
- if(db===null&&dbTried){b.innerHTML='<div class="empty">Connectez-vous à votre compte pour gérer les loyers.</div>';return}
+ if(db===null&&dbTried){b.innerHTML=typeof claude==='undefined'?'<div class="empty">L\'espace gérant s\'ouvre sur la version sécurisée de l\'application.<br><br><a class="btn" target="_blank" rel="noopener" href="'+GERANT_URL+'">Ouvrir l\'espace gérant</a></div>':'<div class="empty">Connectez-vous à votre compte pour gérer les loyers.</div>';return}
  if(!S.loaded){b.innerHTML='<div class="empty">Chargement…</div>';return}
  if(gTab==='loyers'){
   const nb=UNITS.filter(u=>status(u.id)==='attente').length;
@@ -545,7 +547,7 @@ $('#f-res').innerHTML=formVisite('rv');
 renderPublic();route();
 
 (async()=>{
- try{db=await claude.use('db')}catch{db=null}
+ try{db=typeof claude==='undefined'?null:await claude.use('db')}catch{db=null}
  dbTried=true;
  try{const u=await claude.use('user');if(u&&u.canEdit){const r=await u.canEdit();canEdit=r===true?true:r===false?false:null}}catch{}
  if(!db){renderPublic();renderG();return}
