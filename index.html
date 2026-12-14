@@ -184,7 +184,7 @@ function lettres(n){n=Math.round(+n||0);if(!n)return'zéro';
 
 /* ===== état ===== */
 const mem={get(k){try{return localStorage.getItem(k)||''}catch{return''}},set(k,v){try{v?localStorage.setItem(k,v):localStorage.removeItem(k)}catch{}}};
-const S={cfg:{societe:'Norou Darayni Immo',ville:'Dakar'},libres:null,pubErr:false,logs:{},fac:{},facs:[],dem:[],gLoaded:false};
+const S={cfg:{societe:'Norou Darayni Immo',ville:'Dakar'},noms:{},libres:null,pubErr:false,logs:{},fac:{},facs:[],dem:[],gLoaded:false};
 let tok=mem.get('ndi-token'),mois=curKey(),annee=new Date().getFullYear(),W={},pin='',pinMsg='';
 
 /* ===== serveur ===== */
@@ -196,7 +196,7 @@ async function api(path,opt={}){
  if(r.status===401&&path.startsWith('gerant')){tok='';mem.set('ndi-token','');S.gLoaded=false;go('gerant')}
  if(!r.ok)throw{status:r.status,message:j.message||'Erreur. Réessayez.'};
  return j}
-async function loadPublic(){try{const j=await api('public');S.cfg={...S.cfg,...j.cfg};S.libres=j.libres;S.pubErr=false}catch{S.pubErr=true;S.libres=S.libres||[]}render()}
+async function loadPublic(){try{const j=await api('public');S.cfg={...S.cfg,...j.cfg};S.libres=j.libres;S.noms=j.noms||{};S.pubErr=false}catch{S.pubErr=true;S.libres=S.libres||[]}render()}
 async function loadGerant(){if(!tok)return;try{const j=await api('gerant');
  S.logs={};j.logements.forEach(l=>S.logs[l.id]=l);S.facs=j.factures;S.fac={};j.factures.forEach(f=>S.fac[f.mois+'_'+f.logement]=f);
  S.dem=j.demandes;S.cfg={...S.cfg,...j.cfg};S.gLoaded=true;render()}catch(e){if(e.status!==401)toast(e.message)}}
@@ -209,7 +209,8 @@ function closeSheet(){$('#sheet').classList.remove('on');$('#ov').classList.remo
 /* ===== morceaux ===== */
 const bar=(title,back='#')=>`<div class="bar"><div class="in"><a class="back" href="${back}">‹ Retour</a><span class="t">${title}</span></div></div>`;
 const steps=(n,of)=>`<div class="steps" aria-label="Étape ${n} sur ${of}">${Array.from({length:of},(_,i)=>`<i class="${i<n?'on':''}"></i>`).join('')}</div>`;
-const unitPicker=act=>`<div class="grid3">${UNITS.map(u=>`<button type="button" class="pick" data-act="${act}" data-id="${u.id}"><b>${u.id}</b><span>${TYPES[u.t][0]}</span></button>`).join('')}</div>`;
+const unitPicker=(act,pub)=>`<div class="grid3">${UNITS.map(u=>`<button type="button" class="pick" data-act="${act}" data-id="${u.id}"><b>${u.id}</b><span>${esc(pub&&S.noms[u.id]||TYPES[u.t][0])}</span></button>`).join('')}</div>`;
+const qui=id=>S.noms[id]?`${S.noms[id]} (${id})`:unitName(id);
 /* bouton final côté client : enregistre la demande, et ouvre WhatsApp si le numéro du gérant est connu */
 const DM={};
 function sendBtn(key,label,cls='big c-wa'){const c=S.cfg;
@@ -234,20 +235,21 @@ function vAccueil(){const c=S.cfg;return `
  </div>`}
 
 function askUnit(title,act,q1,q2){const saved=mem.get('ndi-log');
- return saved&&uOf(saved)?`<div class="q">${q1(saved)}</div>
-   <button type="button" class="big c-g" data-act="${act}" data-id="${esc(saved)}">Oui, ${esc(unitName(saved))}</button>
-   <button type="button" class="link" data-act="p-forget">Non, un autre logement</button>`
-  :`<div class="q">${q2}</div>${unitPicker(act)}`}
+ if(!(saved&&uOf(saved)))return `<div class="q">${q2}</div>${unitPicker(act,1)}`;
+ const n=S.noms[saved];
+ return `<div class="q">${n?'C\'est bien vous ?':q1(saved)}</div>
+   <button type="button" class="big c-g" data-act="${act}" data-id="${esc(saved)}"><span>Oui, ${n?'je suis '+esc(n):esc(unitName(saved))}${n?`<small>Logement ${esc(saved)}</small>`:''}</span></button>
+   <button type="button" class="link" data-act="p-forget">${n?'Non, ce n\'est pas moi':'Non, un autre logement'}</button>`}
 
 function vPayer(){const c=S.cfg;
- if(!W.log)return bar('Payer mon loyer')+`<div class="wrap">${steps(1,3)}${askUnit('','p-log',s=>`Vous habitez au ${esc(s)} ?`,'Quel est votre logement ?')}</div>`;
+ if(!W.log)return bar('Payer mon loyer')+`<div class="wrap">${steps(1,3)}${askUnit('','p-log',s=>`Vous habitez au ${esc(s)} ?`,'Touchez votre nom')}</div>`;
  if(!W.mode)return bar('Payer mon loyer')+`<div class="wrap">${steps(2,3)}<div class="q">Comment allez-vous payer ?</div>
   <button type="button" class="big c-w" data-act="p-mode" data-m="Wave">${I.phone}<span>Wave</span></button>
   <button type="button" class="big c-o" data-act="p-mode" data-m="Orange Money">${I.phone}<span>Orange Money</span></button>
   <button type="button" class="big c-l" data-act="p-mode" data-m="Espèces">${I.cash}<span>En espèces<small>Je donne l'argent au gérant</small></span></button></div>`;
  const m=W.mode,mo=curKey();
  DM.pay={data:()=>({type:'paiement',logement:W.log,mode:m,mois:mo}),
-  text:()=>`Bonjour, ici le locataire du ${unitName(W.log)}.\nJ'ai payé le loyer de ${moisNom(mo)} par ${m}.\nMerci de m'envoyer la quittance. Jërëjëf !`,
+  text:()=>`Bonjour, ici ${S.noms[W.log]?S.noms[W.log]+', locataire du '+unitName(W.log):'le locataire du '+unitName(W.log)}.\nJ'ai payé le loyer de ${moisNom(mo)} par ${m}.\nMerci de m'envoyer la quittance. Jërëjëf !`,
   thanks:'Le gérant a reçu votre message. Il vous enverra la quittance dès qu\'il aura vérifié le paiement.'};
  let how='';
  if(m==='Wave')how=safeUrl(c.wave)?`<div class="q">1. Payez avec Wave</div><a class="big c-w" target="_blank" rel="noopener" href="${esc(safeUrl(c.wave))}">${I.phone}<span>Ouvrir Wave et payer</span></a>`
@@ -267,7 +269,7 @@ function vProbleme(){const c=S.cfg;
   text:()=>`Problème – ${unitName(W.log)}${W.urg?' (URGENT)':''}\n${W.cat}${desc()?'\n'+desc():''}`,
   thanks:'Le gérant a reçu votre problème. Il va vous contacter.'};
  DM.pbp={...DM.pb,to:'p',thanks:'Le propriétaire a été prévenu.'};
- return bar("J'ai un problème")+`<div class="wrap">${steps(3,3)}<div class="q">${esc(W.cat)} au ${esc(W.log)}</div>
+ return bar("J'ai un problème")+`<div class="wrap">${steps(3,3)}<div class="q">${esc(W.cat)} – ${esc(qui(W.log))}</div>
   <label for="s-desc">Expliquez en quelques mots (facultatif)</label>
   <textarea id="s-desc" placeholder="Ex. : l'eau coule sous l'évier depuis hier."></textarea>
   <div class="grid2" style="margin:14px 0 18px">
