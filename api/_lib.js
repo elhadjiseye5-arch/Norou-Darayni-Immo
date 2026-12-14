@@ -36,6 +36,7 @@ export function schema() {
     await sql`CREATE TABLE IF NOT EXISTS logements (
       id text PRIMARY KEY, locataire text DEFAULT '', tel text DEFAULT '', loyer integer DEFAULT 0,
       statut text DEFAULT '', note text DEFAULT '', maj timestamptz DEFAULT now())`;
+    await sql`ALTER TABLE logements ADD COLUMN IF NOT EXISTS nom text DEFAULT ''`;
     await sql`CREATE TABLE IF NOT EXISTS factures (
       id serial PRIMARY KEY, num text NOT NULL, logement text NOT NULL, locataire text DEFAULT '', tel text DEFAULT '',
       montant integer NOT NULL, mois text NOT NULL, mode text NOT NULL, date date NOT NULL DEFAULT current_date,

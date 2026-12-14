@@ -10,7 +10,7 @@ export default async function handler(req, res) {
     await schema();
     if (req.method === 'GET') {
       const [logements, factures, demandes, cfg] = await Promise.all([
-        sql`SELECT id, locataire, tel, loyer, statut, note FROM logements`,
+        sql`SELECT id, nom, locataire, tel, loyer, statut, note FROM logements`,
         sql`SELECT id, num, logement, locataire, tel, montant, mois, mode, to_char(date, 'YYYY-MM-DD') AS date FROM factures WHERE NOT annulee ORDER BY mois DESC, logement`,
         sql`SELECT id, type, logement, cat, descr, urg, mode, mois, etat, cree FROM demandes ORDER BY (etat = 'traite'), cree DESC LIMIT 300`,
         getConfig(true)
@@ -52,6 +52,12 @@ export default async function handler(req, res) {
           if (e && e.code === '23505') return send(res, 409, { error: 'deja', message: 'Ce mois est déjà payé.' });
           throw e;
         }
+      }
+      case 'noms': {
+        const noms = b.noms || {};
+        for (const u of UNITS) if (u in noms)
+          await sql`INSERT INTO logements (id, nom) VALUES (${u}, ${str(noms[u], 40)}) ON CONFLICT (id) DO UPDATE SET nom = EXCLUDED.nom, maj = now()`;
+        return send(res, 200, { ok: true });
       }
       case 'annuler': {
         await sql`UPDATE factures SET annulee = true WHERE id = ${int(b.facture)}`;

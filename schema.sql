@@ -8,8 +8,11 @@ CREATE TABLE IF NOT EXISTS logements (
   loyer     integer DEFAULT 0,           -- en FCFA
   statut    text DEFAULT '',             -- 'occupe' ou 'libre'
   note      text DEFAULT '',
+  nom       text DEFAULT '',             -- nom choisi par le gérant (ex. « Appart Diop »)
   maj       timestamptz DEFAULT now()
 );
+
+ALTER TABLE logements ADD COLUMN IF NOT EXISTS nom text DEFAULT '';
 
 CREATE TABLE IF NOT EXISTS factures (
   id        serial PRIMARY KEY,
