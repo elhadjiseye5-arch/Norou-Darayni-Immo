@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Norou Darayni Immo</title>
-<meta name="claude:search" content="Application mobile très simple de gestion locative pour un immeuble de Dakar. Les locataires paient leur loyer, signalent un problème ou demandent une visite en quelques grosses touches, une question par écran, avec envoi sur WhatsApp. Le gérant voit les logements en tuiles colorées et envoie la quittance en trois touches. Vert et jaune, en français.">
+<meta name="description" content="Application mobile très simple de gestion locative pour un immeuble de Dakar, avec historique des paiements. Les locataires paient leur loyer, signalent un problème ou demandent une visite en quelques grosses touches, une question par écran, avec envoi sur WhatsApp. Le gérant voit les logements en tuiles colorées et envoie la quittance en trois touches. Vert et jaune, en français.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
 <style>
@@ -101,6 +101,15 @@ summary{cursor:pointer;font-weight:900;color:var(--mute);min-height:48px;display
 .qt .stamp{position:absolute;right:12px;bottom:14px;transform:rotate(-12deg);border:4px solid #1fae5b;color:#1fae5b;font-weight:900;font-size:20px;padding:2px 10px;border-radius:10px}
 #toast{position:fixed;left:50%;top:14px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:14px 20px;border-radius:14px;font-weight:900;z-index:60;display:none;max-width:92vw;text-align:center}
 @media(prefers-reduced-motion:no-preference){#sheet.on{animation:up .2s ease-out}@keyframes up{from{transform:translateY(40px);opacity:.4}}}
+.dots{display:flex;justify-content:center;gap:14px;margin:10px 0}
+.dots i{width:20px;height:20px;border-radius:50%;border:3px solid var(--g)}.dots i.on{background:var(--g)}
+.pinmsg{min-height:28px;color:var(--r);font-weight:900}
+.pad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:340px;margin:8px auto 0}
+.pad button{min-height:76px;border-radius:20px;border:3px solid var(--line);background:var(--card);color:var(--ink);font-size:32px;font-weight:900;cursor:pointer}
+.ghost2{min-width:56px;min-height:52px;border-radius:14px;border:3px solid var(--line);background:var(--card);color:var(--ink);font-size:26px;font-weight:900;cursor:pointer}
+.hrow{display:grid;grid-template-columns:92px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;min-height:52px;background:none;border:0;border-bottom:2px solid var(--line);color:var(--ink);font-weight:800;font-size:16px;cursor:pointer;text-align:left;padding:4px 0}
+.hm{text-transform:capitalize}.hb{height:16px;background:var(--card);border-radius:9px;overflow:hidden}.hb i{display:block;height:100%;background:var(--g);border-radius:9px}
+.hv{font-weight:900;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -111,10 +120,6 @@ summary{cursor:pointer;font-weight:900;color:var(--mute);min-height:48px;display
 
 <script>
 {
-/* ===== Réglages par défaut (visibles par tout le monde, même sans connexion) ===== */
-const CONFIG={societe:'Norou Darayni Immo',ville:'Dakar',adresse:'',telGerant:'',telProprio:'',wave:'',om:''};
-const GERANT_URL='https://claude.ai/artifact/CCEBDS7hfr6XypVjXKEFoL';
-
 const UNITS=[
  {id:'A1',t:'f3'},{id:'A2',t:'f3'},{id:'A3',t:'f3'},
  {id:'S1',t:'st'},{id:'S2',t:'st'},{id:'S3',t:'st'},{id:'S4',t:'st'},{id:'S5',t:'st'},
@@ -122,13 +127,12 @@ const UNITS=[
 const TYPES={f3:['Appartement','2 chambres + salon'],st:['Studio','Chambre + salon'],bt:['Boutique','Local commercial']};
 const MOIS=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
 
-/* icônes */
 const I={
  pay:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"><rect x="5" y="11" width="38" height="27" rx="4"/><path d="M5 19h38M12 30h10"/></svg>',
  pb:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"><path d="M24 5 3 42h42z"/><path d="M24 19v10M24 35v1"/></svg>',
  home:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"><path d="M6 22 24 7l18 15v20H30V30H18v12H6z"/></svg>',
- key:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.5"><circle cx="16" cy="24" r="9"/><path d="M25 24h18M37 24v7M43 24v5"/></svg>',
  wa:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"><path d="M8 40l3-9a16 16 0 1 1 6 6z"/><path d="M18 18c0 7 5 12 12 12l3-3-4-3-2 2c-3-1-5-3-6-6l2-2-3-4z" fill="currentColor" stroke="none"/></svg>',
+ send:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"><path d="M5 22 43 6 31 43l-7-15z"/><path d="M24 28 43 6"/></svg>',
  eau:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"><path d="M24 5c8 11 13 18 13 25a13 13 0 0 1-26 0c0-7 5-14 13-25z"/></svg>',
  elec:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"><path d="M27 4 10 27h12l-3 17 18-24H25z"/></svg>',
  porte:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"><path d="M12 43V6h24v37M6 43h36"/><circle cx="30" cy="25" r="1.5" fill="currentColor"/></svg>',
@@ -137,6 +141,8 @@ const I={
  autre:'<svg viewBox="0 0 48 48" fill="currentColor"><circle cx="12" cy="24" r="4"/><circle cx="24" cy="24" r="4"/><circle cx="36" cy="24" r="4"/></svg>',
  cash:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.5"><rect x="4" y="12" width="40" height="24" rx="3"/><circle cx="24" cy="24" r="6"/></svg>',
  phone:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.5"><rect x="13" y="4" width="22" height="40" rx="4"/><path d="M21 37h6"/></svg>',
+ msg:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"><path d="M5 9h38v25H20l-9 8v-8H5z"/></svg>',
+ hist:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.5"><path d="M8 40V24M20 40V12M32 40V20M44 40H4"/></svg>',
  set:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.5"><circle cx="24" cy="24" r="7"/><path d="M24 4v7M24 37v7M4 24h7M37 24h7M10 10l5 5M33 33l5 5M10 38l5-5M33 15l5-5"/></svg>'};
 const PBS=[['eau','Eau / fuite'],['elec','Électricité'],['wc','Toilettes'],['porte','Porte / serrure'],['clim','Climatisation'],['autre','Autre chose']];
 
@@ -144,11 +150,10 @@ const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fcfa=n=>(Math.round(+n||0)).toLocaleString('fr-FR').replace(/[  ]/g,' ')+' FCFA';
 const pad=n=>String(n).padStart(2,'0');
-const today=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
 const curKey=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)};
 const shift=(k,n)=>{let[y,m]=k.split('-').map(Number);m+=n;while(m<1){m+=12;y--}while(m>12){m-=12;y++}return y+'-'+pad(m)};
 const moisNom=k=>{const[y,m]=k.split('-');return MOIS[+m-1]+' '+y};
-const frDate=s=>{if(!s)return'';const[y,m,d]=s.split('-');return d+'/'+m+'/'+y};
+const frDate=s=>{if(!s)return'';const[y,m,d]=String(s).slice(0,10).split('-');return d+'/'+m+'/'+y};
 const uOf=id=>UNITS.find(x=>x.id===id);
 const unitName=id=>{const u=uOf(id);return u?TYPES[u.t][0]+' '+id:id};
 const unitType=id=>{const u=uOf(id);return u?TYPES[u.t][1]:''};
@@ -175,23 +180,39 @@ function lettres(n){n=Math.round(+n||0);if(!n)return'zéro';
  return p.join('-')}
 
 /* ===== état ===== */
-const S={cfg:{...CONFIG},logs:{},ann:{},fac:{},pb:[],loaded:false,annLoaded:false};
-let db=null,dbTried=false,canEdit=null,mois=curKey();
-let W={}; // parcours en cours (étape, choix)
-const mem={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{localStorage.setItem(k,v)}catch{}}};
+const mem={get(k){try{return localStorage.getItem(k)||''}catch{return''}},set(k,v){try{v?localStorage.setItem(k,v):localStorage.removeItem(k)}catch{}}};
+const S={cfg:{societe:'Norou Darayni Immo',ville:'Dakar'},libres:null,pubErr:false,logs:{},fac:{},facs:[],dem:[],gLoaded:false};
+let tok=mem.get('ndi-token'),mois=curKey(),annee=new Date().getFullYear(),W={},pin='',pinMsg='';
 
-let tt;function toast(t){const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(tt);tt=setTimeout(()=>e.style.display='none',3000)}
+/* ===== serveur ===== */
+async function api(path,opt={}){
+ const h={'Content-Type':'application/json'};if(tok)h.Authorization='Bearer '+tok;
+ let r;try{r=await fetch('/api/'+path,{method:opt.body?'POST':'GET',headers:h,body:opt.body?JSON.stringify(opt.body):undefined,keepalive:!!opt.keepalive})}
+ catch{throw{message:'Pas de connexion internet.'}}
+ let j={};try{j=await r.json()}catch{}
+ if(r.status===401&&path.startsWith('gerant')){tok='';mem.set('ndi-token','');S.gLoaded=false;go('gerant')}
+ if(!r.ok)throw{status:r.status,message:j.message||'Erreur. Réessayez.'};
+ return j}
+async function loadPublic(){try{const j=await api('public');S.cfg={...S.cfg,...j.cfg};S.libres=j.libres;S.pubErr=false}catch{S.pubErr=true;S.libres=S.libres||[]}render()}
+async function loadGerant(){if(!tok)return;try{const j=await api('gerant');
+ S.logs={};j.logements.forEach(l=>S.logs[l.id]=l);S.facs=j.factures;S.fac={};j.factures.forEach(f=>S.fac[f.mois+'_'+f.logement]=f);
+ S.dem=j.demandes;S.cfg={...S.cfg,...j.cfg};S.gLoaded=true;render()}catch(e){if(e.status!==401)toast(e.message)}}
+async function act(body,ok){try{const j=await api('gerant',{body});if(ok)toast(ok);await loadGerant();return j}catch(e){toast(e.message);return null}}
+
+let tt;function toast(t){const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(tt);tt=setTimeout(()=>e.style.display='none',3200)}
 function sheet(title,html){$('#sheet').innerHTML=`<div class="shd"><h2>${title}</h2><button type="button" class="x" data-act="close" aria-label="Fermer">✕</button></div>`+html;$('#sheet').classList.add('on');$('#ov').classList.add('on');$('#sheet').scrollTop=0}
 function closeSheet(){$('#sheet').classList.remove('on');$('#ov').classList.remove('on')}
-async function save(fn,ok){if(!db){toast('Pas de connexion. Réessayez.');return false}
- try{await fn();if(ok)toast(ok);return true}
- catch(e){toast(e&&e.code==='invalid_argument'?'Réservé au gérant.':'Échec. Vérifiez internet et réessayez.');return false}}
 
-/* ===== morceaux d'écran ===== */
+/* ===== morceaux ===== */
 const bar=(title,back='#')=>`<div class="bar"><div class="in"><a class="back" href="${back}">‹ Retour</a><span class="t">${title}</span></div></div>`;
 const steps=(n,of)=>`<div class="steps" aria-label="Étape ${n} sur ${of}">${Array.from({length:of},(_,i)=>`<i class="${i<n?'on':''}"></i>`).join('')}</div>`;
 const unitPicker=act=>`<div class="grid3">${UNITS.map(u=>`<button type="button" class="pick" data-act="${act}" data-id="${u.id}"><b>${u.id}</b><span>${TYPES[u.t][0]}</span></button>`).join('')}</div>`;
-const waBtn=(href,label)=>`<a class="big c-wa" target="_blank" rel="noopener" href="${esc(href)}">${I.wa}<span>${label}</span></a>`;
+/* bouton final côté client : enregistre la demande, et ouvre WhatsApp si le numéro du gérant est connu */
+const DM={};
+function sendBtn(key,label,cls='big c-wa'){const c=S.cfg;
+ return c.telGerant?`<a class="${cls}" data-dm="${key}" target="_blank" rel="noopener" href="#">${I.wa}<span>${label}</span></a>`
+  :`<button type="button" class="${cls}" data-dm="${key}">${I.send}<span>${label}</span></button>`}
+function merci(t){$('#app').innerHTML=bar('Merci')+`<div class="wrap"><div class="q" style="margin-top:30px">Jërëjëf !</div><div class="note">${t}</div><a class="btn c-g" href="#">Retour à l'accueil</a></div>`;window.scrollTo(0,0)}
 
 /* ===== ÉCRANS CLIENT ===== */
 function vAccueil(){const c=S.cfg;return `
@@ -205,23 +226,26 @@ function vAccueil(){const c=S.cfg;return `
   <a class="big c-y" href="#payer">${I.pay}<span>Payer mon loyer<small>Wave, Orange Money ou espèces</small></span></a>
   <a class="big c-l" href="#probleme">${I.pb}<span>J'ai un problème<small>Eau, électricité, porte…</small></span></a>
   <a class="big c-l" href="#louer">${I.home}<span>Je cherche un logement<small>Voir ce qui est libre</small></span></a>
+  ${c.adresse?`<p style="text-align:center;color:var(--mute)">${esc(c.adresse)}</p>`:''}
   <p style="text-align:center;margin-top:22px"><a class="link" href="#gerant">Espace gérant</a></p>
  </div>`}
 
-/* Payer : 1 logement → 2 moyen → 3 payer + prévenir */
+function askUnit(title,act,q1,q2){const saved=mem.get('ndi-log');
+ return saved&&uOf(saved)?`<div class="q">${q1(saved)}</div>
+   <button type="button" class="big c-g" data-act="${act}" data-id="${esc(saved)}">Oui, ${esc(unitName(saved))}</button>
+   <button type="button" class="link" data-act="p-forget">Non, un autre logement</button>`
+  :`<div class="q">${q2}</div>${unitPicker(act)}`}
+
 function vPayer(){const c=S.cfg;
- if(!W.log){const saved=mem.get('ndi-log');
-  return bar('Payer mon loyer')+`<div class="wrap">${steps(1,3)}
-  ${saved&&uOf(saved)?`<div class="q">Vous habitez au ${esc(saved)} ?</div>
-   <button type="button" class="big c-g" data-act="p-log" data-id="${esc(saved)}">Oui, ${esc(unitName(saved))}</button>
-   <button type="button" class="link" data-act="p-forget">Non, choisir un autre logement</button>`
-  :`<div class="q">Quel est votre logement ?</div>${unitPicker('p-log')}`}</div>`}
+ if(!W.log)return bar('Payer mon loyer')+`<div class="wrap">${steps(1,3)}${askUnit('','p-log',s=>`Vous habitez au ${esc(s)} ?`,'Quel est votre logement ?')}</div>`;
  if(!W.mode)return bar('Payer mon loyer')+`<div class="wrap">${steps(2,3)}<div class="q">Comment allez-vous payer ?</div>
   <button type="button" class="big c-w" data-act="p-mode" data-m="Wave">${I.phone}<span>Wave</span></button>
   <button type="button" class="big c-o" data-act="p-mode" data-m="Orange Money">${I.phone}<span>Orange Money</span></button>
   <button type="button" class="big c-l" data-act="p-mode" data-m="Espèces">${I.cash}<span>En espèces<small>Je donne l'argent au gérant</small></span></button></div>`;
- const m=W.mode,mo=moisNom(curKey());
- const msg=`Bonjour, ici le locataire du ${unitName(W.log)}.\nJ'ai payé le loyer de ${mo} par ${m}.\nMerci de m'envoyer la quittance. Jërëjëf !`;
+ const m=W.mode,mo=curKey();
+ DM.pay={data:()=>({type:'paiement',logement:W.log,mode:m,mois:mo}),
+  text:()=>`Bonjour, ici le locataire du ${unitName(W.log)}.\nJ'ai payé le loyer de ${moisNom(mo)} par ${m}.\nMerci de m'envoyer la quittance. Jërëjëf !`,
+  thanks:'Le gérant a reçu votre message. Il vous enverra la quittance dès qu\'il aura vérifié le paiement.'};
  let how='';
  if(m==='Wave')how=safeUrl(c.wave)?`<div class="q">1. Payez avec Wave</div><a class="big c-w" target="_blank" rel="noopener" href="${esc(safeUrl(c.wave))}">${I.phone}<span>Ouvrir Wave et payer</span></a>`
   :`<div class="q">1. Envoyez l'argent par Wave</div><div class="note">Au numéro du gérant :<div class="num">${esc(c.telGerant||'demandez-le au gérant')}</div></div>`;
@@ -229,90 +253,103 @@ function vPayer(){const c=S.cfg;
  else how=`<div class="q">1. Donnez l'argent au gérant</div><div class="note">Il vous enverra la quittance sur WhatsApp.</div>`;
  return bar('Payer mon loyer')+`<div class="wrap">${steps(3,3)}${how}
   <div class="q">2. ${m==='Espèces'?'Ou prévenez-le':'Prévenez le gérant'}</div>
-  ${waBtn(wa(c.telGerant,msg),"J'ai payé, prévenir le gérant")}
-  <p class="muted" style="color:var(--mute)">WhatsApp s'ouvre avec le message déjà écrit. Appuyez sur Envoyer.</p></div>`}
+  ${sendBtn('pay',"J'ai payé, prévenir le gérant")}</div>`}
 
-/* Problème : 1 logement → 2 type → 3 détails + envoi */
 function vProbleme(){const c=S.cfg;
- if(!W.log){const saved=mem.get('ndi-log');
-  return bar("J'ai un problème")+`<div class="wrap">${steps(1,3)}
-  ${saved&&uOf(saved)?`<div class="q">Le problème est au ${esc(saved)} ?</div>
-   <button type="button" class="big c-g" data-act="s-log" data-id="${esc(saved)}">Oui, ${esc(unitName(saved))}</button>
-   <button type="button" class="link" data-act="p-forget">Non, un autre logement</button>`
-  :`<div class="q">Dans quel logement ?</div>${unitPicker('s-log')}`}</div>`}
+ if(!W.log)return bar("J'ai un problème")+`<div class="wrap">${steps(1,3)}${askUnit('','s-log',s=>`Le problème est au ${esc(s)} ?`,'Dans quel logement ?')}</div>`;
  if(!W.cat)return bar("J'ai un problème")+`<div class="wrap">${steps(2,3)}<div class="q">Quel problème ?</div>
   <div class="grid2">${PBS.map(([k,l])=>`<button type="button" class="pick" data-act="s-cat" data-c="${l}">${I[k]}<span style="font-size:17px;color:var(--ink)">${l}</span></button>`).join('')}</div></div>`;
+ const desc=()=>(($('#s-desc')||{}).value||'').trim();
+ DM.pb={data:()=>({type:'probleme',logement:W.log,cat:W.cat,descr:desc(),urg:!!W.urg}),
+  text:()=>`Problème – ${unitName(W.log)}${W.urg?' (URGENT)':''}\n${W.cat}${desc()?'\n'+desc():''}`,
+  thanks:'Le gérant a reçu votre problème. Il va vous contacter.'};
+ DM.pbp={...DM.pb,to:'p',thanks:'Le propriétaire a été prévenu.'};
  return bar("J'ai un problème")+`<div class="wrap">${steps(3,3)}<div class="q">${esc(W.cat)} au ${esc(W.log)}</div>
   <label for="s-desc">Expliquez en quelques mots (facultatif)</label>
   <textarea id="s-desc" placeholder="Ex. : l'eau coule sous l'évier depuis hier."></textarea>
   <div class="grid2" style="margin:14px 0 18px">
    <button type="button" class="pick ${W.urg?'':'sel'}" data-act="s-urg" data-u="0"><span style="font-size:18px;color:var(--ink)">Ça peut attendre</span></button>
    <button type="button" class="pick ${W.urg?'sel':''}" data-act="s-urg" data-u="1" style="${W.urg?'border-color:var(--r)':''}"><span style="font-size:18px;color:var(--ink)">C'est urgent</span></button></div>
-  <a class="big c-wa" id="s-go" target="_blank" rel="noopener" href="${esc(pbHref(c.telGerant))}">${I.wa}<span>Envoyer au gérant</span></a>
-  ${c.telProprio?`<a class="btn c-l" id="s-go2" target="_blank" rel="noopener" href="${esc(pbHref(c.telProprio))}">Envoyer aussi au propriétaire</a>`:''}</div>`}
-const pbHref=tel=>{const d=(($('#s-desc')||{}).value||'').trim();return wa(tel,`Problème – ${unitName(W.log)}${W.urg?' (URGENT)':''}\n${W.cat}${d?'\n'+d:''}`)};
-document.addEventListener('input',e=>{if(e.target.id==='s-desc'){const g=$('#s-go'),p=$('#s-go2');if(g)g.href=pbHref(S.cfg.telGerant);if(p)p.href=pbHref(S.cfg.telProprio)}});
+  ${sendBtn('pb','Envoyer au gérant')}
+  ${c.telProprio?`<a class="btn c-l" data-dm="pbp" target="_blank" rel="noopener" href="#">Prévenir aussi le propriétaire</a>`:''}</div>`}
 
-function vLouer(){const c=S.cfg;const free=UNITS.filter(u=>S.ann[u.id]&&S.ann[u.id].dispo);
+function vLouer(){const c=S.cfg,free=S.libres;
  let h;
- if(!S.annLoaded&&!(dbTried&&!db))h='<div class="empty">Chargement…</div>';
- else if(!free.length)h=`<div class="note">${S.annLoaded?'Aucun logement n\'est libre en ce moment.':'Demandez au gérant ce qui est libre.'}</div>${waBtn(wa(c.telGerant,'Bonjour, je cherche un logement. Avez-vous quelque chose de libre ?'),'Demander au gérant')}`;
- else h=free.map(u=>{const a=S.ann[u.id];return `<div class="row"><div class="top"><b style="font-size:22px">${esc(unitName(u.id))}</b><span class="tag">${esc(TYPES[u.t][1])}</span></div>
+ if(free===null)h='<div class="empty">Chargement…</div>';
+ else if(!free.length){DM.vis0={data:()=>({type:'visite',logement:''}),text:()=>'Bonjour, je cherche un logement. Avez-vous quelque chose de libre ?',thanks:'Le gérant a reçu votre demande. Il vous rappellera.'};
+  h=`<div class="note">${S.pubErr?'Impossible de charger la liste pour le moment.':'Aucun logement n\'est libre en ce moment.'}</div>${c.telGerant?sendBtn('vis0','Demander au gérant'):''}`}
+ else h=free.map(a=>{const u=uOf(a.id);if(!u)return'';
+  DM['vis'+a.id]={data:()=>({type:'visite',logement:a.id}),text:()=>`Bonjour, je voudrais visiter le ${unitName(a.id)} (${TYPES[u.t][1]}). Quand est-ce possible ?`,thanks:'Le gérant a reçu votre demande de visite. Il vous rappellera.'};
+  return `<div class="row"><div class="top"><b style="font-size:22px">${esc(unitName(a.id))}</b><span class="tag">${esc(TYPES[u.t][1])}</span></div>
   ${a.loyer?`<div class="num" style="color:var(--g);margin-top:4px">${esc(fcfa(a.loyer))}<span style="font-size:16px;color:var(--mute)"> / mois</span></div>`:''}
   ${a.note?`<p style="color:var(--mute)">${esc(a.note)}</p>`:''}
-  <a class="btn c-wa" style="margin:10px 0 0" target="_blank" rel="noopener" href="${esc(wa(c.telGerant,`Bonjour, je voudrais visiter le ${unitName(u.id)} (${TYPES[u.t][1]}). Quand est-ce possible ?`))}">Je veux le visiter</a></div>`}).join('');
+  <div style="margin-top:10px">${sendBtn('vis'+a.id,'Je veux le visiter','btn c-wa')}</div></div>`}).join('');
  return bar('Je cherche un logement')+`<div class="wrap"><div class="q">Logements libres</div>${h}</div>`}
 
 /* ===== ÉCRANS GÉRANT ===== */
+function vPin(){const dots=Array.from({length:6},(_,i)=>`<i class="${i<pin.length?'on':''}"></i>`).join('');
+ return bar('Espace gérant')+`<div class="wrap" style="text-align:center"><div class="q" style="margin-top:22px">Entrez votre code</div>
+  <div class="dots">${dots}</div><div class="pinmsg">${esc(pinMsg)}</div>
+  <div class="pad">${[1,2,3,4,5,6,7,8,9].map(n=>`<button type="button" data-act="pin" data-n="${n}">${n}</button>`).join('')}
+  <span></span><button type="button" data-act="pin" data-n="0">0</button><button type="button" data-act="pin" data-n="del" aria-label="Effacer">⌫</button></div></div>`}
 function status(id){const l=S.logs[id];if(!l||!l.statut)return'config';if(l.statut==='libre')return'libre';return S.fac[mois+'_'+id]?'paye':'attente'}
 const ST={paye:'Payé',attente:'À payer',libre:'Libre',config:'À remplir'};
-function gGate(){
- if(dbTried&&!db)return typeof claude==='undefined'
-  ?`<div class="empty">L'espace gérant s'ouvre dans l'application sécurisée.<br><br><a class="btn c-g" target="_blank" rel="noopener" href="${GERANT_URL}">Ouvrir l'espace gérant</a></div>`
-  :'<div class="empty">Connectez-vous à votre compte pour gérer les loyers.</div>';
- if(canEdit===false)return'<div class="empty">Cet espace est réservé au gérant.</div>';
- if(!S.loaded)return'<div class="empty">Chargement…</div>';
- return''}
+const newDem=()=>S.dem.filter(d=>d.etat!=='traite').length;
 function vGerant(){
+ if(!tok)return vPin();
+ if(!S.gLoaded)return bar('Espace gérant')+'<div class="wrap"><div class="empty" style="margin-top:20px">Chargement…</div></div>';
  let att=0,enc=0;UNITS.forEach(u=>{const l=S.logs[u.id];if(l&&l.statut==='occupe')att+=+l.loyer||0;const f=S.fac[mois+'_'+u.id];if(f)enc+=+f.montant||0});
- const reste=UNITS.filter(u=>status(u.id)==='attente').length,cfg=UNITS.filter(u=>status(u.id)==='config').length;
- const pbOpen=S.pb.filter(p=>p.etat!=='regle').length;
- const gate=gGate();
+ const reste=UNITS.filter(u=>status(u.id)==='attente').length,cfg=UNITS.filter(u=>status(u.id)==='config').length,nd=newDem();
  return `<div class="gtop"><div class="in">
   <div class="mrow"><button type="button" data-act="m-prev" aria-label="Mois précédent">‹</button><h1>${esc(moisNom(mois))}</h1><button type="button" data-act="m-next" aria-label="Mois suivant">›</button></div>
   <div class="meter"><i style="width:${att?Math.min(100,enc/att*100):0}%"></i></div>
   <div>Encaissé : <span class="big-n">${esc(fcfa(enc))}</span></div><div style="opacity:.85">sur ${esc(fcfa(att))} attendus</div>
  </div></div>
- <div class="wrap">${gate||`
+ <div class="wrap">
+  ${nd?`<a class="big c-y" style="margin-top:16px" href="#messages">${I.msg}<span>${nd} nouveau${nd>1?'x':''} message${nd>1?'s':''}<small>Paiements, problèmes, visites</small></span></a>`:''}
   <div class="msg">${cfg===UNITS.length?'Touchez chaque logement pour le remplir.':reste?`${reste} loyer${reste>1?'s':''} à encaisser. Touchez un logement.`:'Tous les loyers sont encaissés. Bravo !'}</div>
   <div class="tiles">${UNITS.map(u=>{const s=status(u.id);return `<button type="button" class="tile ${s}" data-act="unit" data-id="${u.id}"><b>${u.id}</b><span>${ST[s]}</span></button>`}).join('')}</div>
   <div class="legend"><span><i style="background:#1fae5b"></i>Payé</span><span><i style="background:var(--o)"></i>À payer</span><span><i style="background:var(--line)"></i>Libre</span></div>
-  <a class="big c-l" href="#problemes">${I.pb}<span>Problèmes${pbOpen?` <span class="tag u">${pbOpen}</span>`:''}<small>${pbOpen?'À régler':'Aucun en attente'}</small></span></a>
+  ${nd?'':`<a class="big c-l" href="#messages">${I.msg}<span>Messages des clients<small>Aucun nouveau</small></span></a>`}
+  <a class="big c-l" href="#historique">${I.hist}<span>Historique<small>Tous les paiements, mois par mois</small></span></a>
   <a class="big c-l" href="#reglages">${I.set}<span>Réglages<small>Numéros, lien Wave, adresse</small></span></a>
-  <p style="text-align:center"><a class="link" href="#accueil">Voir l'application des clients</a></p>`}</div>`}
+  <p style="text-align:center"><button type="button" class="link" data-act="logout">Se déconnecter</button></p></div>`}
 
-function vProblemes(){const g=gGate();
- const rows=S.pb.slice().sort((a,b)=>(a.etat==='regle')-(b.etat==='regle')||(b.ts||0)-(a.ts||0));
- return bar('Problèmes','#gerant')+`<div class="wrap" style="padding-top:16px">${g||`
-  ${rows.map(p=>`<div class="row" style="${p.etat==='regle'?'opacity:.6':''}"><div class="top"><b style="font-size:20px">${esc(p.log)} · ${esc(p.cat)}</b>${p.etat==='regle'?'<span class="tag">Réglé</span>':p.urg?'<span class="tag u">Urgent</span>':''}</div>
-   ${p.desc?`<p>${esc(p.desc)}</p>`:''}<div style="color:var(--mute);font-size:15px">Noté le ${esc(frDate(p.date))}</div>
-   ${p.etat!=='regle'?`<button type="button" class="btn c-g" style="margin:10px 0 8px" data-act="pb-ok" data-id="${esc(p.id)}">✓ C'est réglé</button>
-   <a class="btn c-l" style="margin:0" target="_blank" rel="noopener" href="${esc(wa(S.cfg.telProprio,`Problème – ${unitName(p.log)} : ${p.cat}${p.urg?' (URGENT)':''}\n${p.desc||''}`))}">Prévenir le propriétaire</a>`:''}</div>`).join('')||'<div class="empty">Aucun problème noté.</div>'}
-  <button type="button" class="big c-y" style="margin-top:8px" data-act="pb-new">${I.pb}<span>Noter un problème</span></button>`}</div>`}
+const DTYPE={paiement:'Paiement',probleme:'Problème',visite:'Visite'};
+function vMessages(){if(!tok)return vPin();
+ const rows=S.dem;
+ return bar('Messages des clients','#gerant')+`<div class="wrap" style="padding-top:16px">${rows.map(d=>{const done=d.etat==='traite';
+  const what=d.type==='paiement'?`dit avoir payé ${d.mois?esc(moisNom(d.mois)):''} par ${esc(d.mode||'?')}`:d.type==='probleme'?`${esc(d.cat)}${d.descr?' : '+esc(d.descr):''}`:'veut visiter';
+  return `<div class="row" style="${done?'opacity:.55':''}"><div class="top"><b style="font-size:20px">${esc(DTYPE[d.type]||d.type)}${d.logement?' · '+esc(d.logement):''}</b>${d.urg&&!done?'<span class="tag u">Urgent</span>':done?'<span class="tag">Traité</span>':''}</div>
+  <p>${d.logement?esc(unitName(d.logement))+' ':''}${what}</p><div style="color:var(--mute);font-size:15px">${esc(frDate(d.cree))}</div>
+  ${done?'':`${d.type==='paiement'&&d.logement&&S.logs[d.logement]&&S.logs[d.logement].statut==='occupe'?`<button type="button" class="btn c-g" style="margin:10px 0 8px" data-act="dem-pay" data-id="${d.id}">Faire la quittance</button>`:''}
+  ${d.type==='probleme'&&S.cfg.telProprio?`<a class="btn c-l" style="margin:10px 0 8px" target="_blank" rel="noopener" href="${esc(wa(S.cfg.telProprio,`Problème – ${unitName(d.logement)} : ${d.cat}${d.urg?' (URGENT)':''}\n${d.descr||''}`))}">Prévenir le propriétaire</a>`:''}
+  <button type="button" class="btn c-l" style="margin:8px 0 0" data-act="dem-ok" data-id="${d.id}">✓ C'est traité</button>`}</div>`}).join('')||'<div class="empty">Aucun message pour le moment.</div>'}</div>`}
 
-function vReglages(){const g=gGate(),c=S.cfg;
+function vHistorique(){if(!tok)return vPin();
+ const months=Array.from({length:12},(_,i)=>annee+'-'+pad(i+1));
+ const tot=months.map(k=>S.facs.filter(f=>f.mois===k).reduce((s,f)=>s+(+f.montant||0),0));
+ const max=Math.max(...tot,1),year=tot.reduce((a,b)=>a+b,0);
+ return bar('Historique','#gerant')+`<div class="wrap">
+  <div class="mrow" style="margin:16px 0"><button type="button" class="ghost2" data-act="y-prev" aria-label="Année précédente">‹</button><h1>${annee}</h1><button type="button" class="ghost2" data-act="y-next" aria-label="Année suivante">›</button></div>
+  <div class="note">Total encaissé en ${annee} : <div class="num">${esc(fcfa(year))}</div></div>
+  ${months.map((k,i)=>`<button type="button" class="hrow" data-act="h-mois" data-k="${k}"><span class="hm">${MOIS[i]}</span><span class="hb"><i style="width:${tot[i]/max*100}%"></i></span><span class="hv">${tot[i]?esc(fcfa(tot[i])):'—'}</span></button>`).join('')}
+  <button type="button" class="btn c-g" style="margin-top:20px" data-act="csv">Télécharger pour Excel</button>
+  <p style="color:var(--mute);font-size:15px">Toutes les quittances, une ligne par paiement.</p></div>`}
+
+function vReglages(){if(!tok)return vPin();const c=S.cfg;
  const f=(k,l,ph,tel)=>`<label for="c-${k}">${l}</label><input id="c-${k}" name="${k}" ${tel?'inputmode="tel"':''} value="${esc(c[k]||'')}" placeholder="${ph}">`;
- return bar('Réglages','#gerant')+`<div class="wrap">${g||`<form data-form="cfg">
+ return bar('Réglages','#gerant')+`<div class="wrap"><form data-form="cfg">
   ${f('telGerant','Votre numéro WhatsApp (gérant)','77 000 00 00',1)}
   ${f('telProprio','Numéro WhatsApp du propriétaire','77 000 00 00',1)}
   ${f('om','Numéro Orange Money','77 000 00 00',1)}
   ${f('wave','Lien Wave marchand (si vous en avez un)','https://pay.wave.com/m/…')}
   ${f('adresse',"Adresse de l'immeuble",'Ex. : Sacré-Cœur 3, villa 12')}
   ${f('societe','Nom de la société','')}
-  <button class="btn c-g" style="margin-top:22px" type="submit">Enregistrer</button></form>`}</div>`}
+  <button class="btn c-g" style="margin-top:22px" type="submit">Enregistrer</button></form></div>`}
 
 /* ===== quittance ===== */
-function quittanceTxt(f){const c=S.cfg;return `*${c.societe.toUpperCase()}*
+function quittanceTxt(f){const c=S.cfg;return `*${String(c.societe).toUpperCase()}*
 Quittance de loyer N° ${f.num}
 
 Locataire : ${f.locataire||'-'}
@@ -330,9 +367,9 @@ const quittanceHTML=f=>`<div class="qt"><div class="hd"><div><div class="co2">${
  <dl><dt>Locataire</dt><dd>${esc(f.locataire||'-')}</dd><dt>Logement</dt><dd>${esc(unitName(f.logement))}</dd>
  <dt>Mois</dt><dd style="text-transform:capitalize">${esc(moisNom(f.mois))}</dd><dt>Payé le</dt><dd>${esc(frDate(f.date))} · ${esc(f.mode)}</dd></dl>
  <div class="amt">${esc(fcfa(f.montant))}</div><div style="font-size:13px;max-width:68%">${esc(lettres(f.montant))} francs CFA</div><div class="stamp">PAYÉ</div></div>`;
+const waQ=(f,label)=>`<a class="big c-wa" target="_blank" rel="noopener" href="${esc(wa(f.tel,quittanceTxt(f)))}">${I.wa}<span>${label}</span></a>`;
 const rappelTxt=(id,l)=>`Assalamou aleykoum ${l.locataire||''},\nIci ${S.cfg.societe}. Petit rappel : le loyer de ${moisNom(mois)} pour le ${unitName(id)} (${fcfa(l.loyer)}) n'est pas encore réglé.\nJërëjëf !`;
 
-/* fenêtre d'un logement : payé en 2 touches */
 function sheetUnit(id){const l=S.logs[id]||{},s=status(id),f=S.fac[mois+'_'+id];
  const title=esc(unitName(id));
  if(s==='config')return sheet(title,`<p style="color:var(--mute)">${esc(unitType(id))}</p><div class="q" style="font-size:24px">Ce logement est-il loué ?</div>
@@ -341,14 +378,16 @@ function sheetUnit(id){const l=S.logs[id]||{},s=status(id),f=S.fac[mois+'_'+id];
  if(s==='libre')return sheet(title,`<div class="note">Il est affiché comme <b>libre</b> pour les clients${l.loyer?' à '+esc(fcfa(l.loyer)):''}.</div>
   <button type="button" class="big c-g" data-act="edit" data-id="${id}">Un locataire arrive</button>
   <button type="button" class="big c-l" data-act="libre" data-id="${id}">Changer le prix</button>`);
- const who=`<div class="note"><b style="font-size:22px">${esc(l.locataire||'-')}</b><br>${esc(fcfa(l.loyer))} par mois</div>`;
+ const hist=S.facs.filter(x=>x.logement===id).slice(0,6);
  const more=`<details><summary>Autres actions</summary>
   ${s==='attente'?`<a class="btn c-l" target="_blank" rel="noopener" href="${esc(wa(l.tel,rappelTxt(id,l)))}">Envoyer un rappel</a>`:''}
   <button type="button" class="btn c-l" data-act="edit" data-id="${id}">Changer le locataire ou le loyer</button>
   <button type="button" class="btn c-l" data-act="depart" data-id="${id}">Le locataire est parti</button>
-  ${f?`<button type="button" class="btn c-l" data-act="annul" data-id="${esc(f.id)}">Annuler ce paiement</button>`:''}</details>`;
- if(f)return sheet(title,`${quittanceHTML(f)}${waBtn(wa(l.tel||f.tel,quittanceTxt(f)),'Renvoyer la quittance')}${more}`);
- sheet(title,`${who}<div class="q" style="font-size:24px">A-t-il payé ${esc(moisNom(mois).split(' ')[0])} ? Comment ?</div>
+  ${f?`<button type="button" class="btn c-l" data-act="annul" data-id="${f.id}">Annuler ce paiement</button>`:''}
+  ${hist.length?`<h3 style="margin:16px 0 8px">Derniers paiements</h3>${hist.map(x=>`<div class="row" style="padding:10px"><div class="top"><span style="text-transform:capitalize">${esc(moisNom(x.mois))}</span><b>${esc(fcfa(x.montant))}</b></div></div>`).join('')}`:''}</details>`;
+ if(f)return sheet(title,`${quittanceHTML(f)}${waQ(f,'Renvoyer la quittance')}${more}`);
+ sheet(title,`<div class="note"><b style="font-size:22px">${esc(l.locataire||'-')}</b><br>${esc(fcfa(l.loyer))} par mois</div>
+  <div class="q" style="font-size:24px">A-t-il payé ${esc(moisNom(mois).split(' ')[0])} ? Comment ?</div>
   <div class="grid2">
    <button type="button" class="pick" style="background:var(--wave);color:#04303c;border-color:var(--wave)" data-act="mode" data-id="${id}" data-m="Wave">${I.phone}<b style="font-size:20px">Wave</b></button>
    <button type="button" class="pick" style="background:var(--o);color:#fff;border-color:var(--o)" data-act="mode" data-id="${id}" data-m="Orange Money">${I.phone}<b style="font-size:20px">Orange Money</b></button>
@@ -358,7 +397,7 @@ function sheetUnit(id){const l=S.logs[id]||{},s=status(id),f=S.fac[mois+'_'+id];
   ${more}`)}
 
 function sheetEdit(id,libre){const l=S.logs[id]||{};const nouveau=l.statut!=='occupe';
- sheet(esc(unitName(id)),`<form data-form="${libre?'annonce':'log'}" data-id="${id}">
+ sheet(esc(unitName(id)),`<form data-form="${libre?'libre':'locataire'}" data-id="${id}">
  ${libre?`<label for="e-loy">Prix du loyer (FCFA)</label><input id="e-loy" name="loyer" inputmode="numeric" required value="${esc(l.loyer||'')}" placeholder="Ex. : 150000">
   <label for="e-note">Petite description (facultatif)</label><textarea id="e-note" name="note" placeholder="Ex. : 2e étage, carrelé, compteur Woyofal.">${esc(l.note||'')}</textarea>`
  :`<label for="e-loc">Nom du locataire</label><input id="e-loc" name="locataire" required value="${nouveau?'':esc(l.locataire)}">
@@ -366,85 +405,71 @@ function sheetEdit(id,libre){const l=S.logs[id]||{};const nouveau=l.statut!=='oc
   <label for="e-loy">Loyer par mois (FCFA)</label><input id="e-loy" name="loyer" inputmode="numeric" required value="${esc(l.loyer||'')}" placeholder="Ex. : 150000">`}
  <button class="btn c-g" style="margin-top:22px" type="submit">${libre?'Afficher comme libre':'Enregistrer'}</button></form>`)}
 
-async function createFac(id,mode){const l=S.logs[id]||{};const box=$('#mt-in');const mt=box&&digits(box.value)||+l.loyer||0;
- if(!mt){toast('Indiquez le montant.');return}
- const fid=mois+'_'+id;const f={num:mois.replace('-','')+'-'+id,logement:id,locataire:l.locataire||'',tel:l.tel||'',montant:mt,mois,mode,date:today(),ts:Date.now()};
- if(await save(()=>db.doc('factures/'+fid).set(f))){S.fac[fid]={...f,id:fid};render();
-  sheet('Quittance prête',`${quittanceHTML(f)}${waBtn(wa(l.tel,quittanceTxt(f)),'Envoyer sur WhatsApp')}
-  <p style="color:var(--mute)">WhatsApp s'ouvre avec la quittance. Appuyez sur Envoyer.</p>`)}}
+let busy=false;
+async function payer(id,mode){if(busy)return;busy=true;
+ const box=$('#mt-in');const j=await act({action:'payer',id,mois,mode,montant:box?digits(box.value):0});busy=false;
+ if(j&&j.facture){render();sheet('Quittance prête',`${quittanceHTML(j.facture)}${waQ(j.facture,'Envoyer sur WhatsApp')}<p style="color:var(--mute)">WhatsApp s'ouvre avec la quittance. Appuyez sur Envoyer.</p>`)}}
+function confirmSheet(msg,a,id,label){sheet(esc(msg),`<button class="big c-r" type="button" data-act="${a}" data-id="${esc(id)}">${esc(label)}</button><button class="big c-l" type="button" data-act="close">Non, retour</button>`)}
 
-function confirmSheet(msg,act,id,label){sheet(esc(msg),`<button class="big c-r" type="button" data-act="${act}" data-id="${esc(id)}">${esc(label)}</button><button class="big c-l" type="button" data-act="close">Non, retour</button>`)}
+function csv(){const rows=[['N°','Mois','Logement','Locataire','Montant (FCFA)','Mode','Payé le']].concat(S.facs.slice().sort((a,b)=>a.mois<b.mois?-1:a.mois>b.mois?1:a.logement<b.logement?-1:1).map(f=>[f.num,f.mois,f.logement,f.locataire,f.montant,f.mode,frDate(f.date)]));
+ const t='﻿'+rows.map(r=>r.map(v=>{v=String(v??'');if(/^[=+\-@]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'}).join(';')).join('\r\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/csv;charset=utf-8'}));a.download='quittances-norou-darayni-immo.csv';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)}
 
 /* ===== routage ===== */
-const VIEWS={accueil:vAccueil,payer:vPayer,probleme:vProbleme,louer:vLouer,gerant:vGerant,problemes:vProblemes,reglages:vReglages};
+const VIEWS={accueil:vAccueil,payer:vPayer,probleme:vProbleme,louer:vLouer,gerant:vGerant,messages:vMessages,historique:vHistorique,reglages:vReglages};
 let view='accueil';
 function render(){const a=document.activeElement;if(a&&$('#app').contains(a)&&/INPUT|TEXTAREA/.test(a.tagName))return;$('#app').innerHTML=VIEWS[view]()}
-function route(){const h=location.hash.slice(1);view=VIEWS[h]?h:(canEdit===true?'gerant':'accueil');W={};closeSheet();$('#app').innerHTML=VIEWS[view]();window.scrollTo(0,0)}
+function go(h){if(location.hash.slice(1)===h)route();else location.hash=h}
+function route(){const h=location.hash.slice(1);view=VIEWS[h]?h:'accueil';W={};pin='';pinMsg='';closeSheet();$('#app').innerHTML=VIEWS[view]();window.scrollTo(0,0);
+ if(['gerant','messages','historique','reglages'].includes(view)&&tok)loadGerant()}
 addEventListener('hashchange',route);
 
 /* ===== événements ===== */
 document.addEventListener('click',async e=>{
+ const dm=e.target.closest('[data-dm]');
+ if(dm){const d=DM[dm.dataset.dm];if(!d)return;
+  if(dm.tagName==='A'){dm.href=wa(d.to==='p'?S.cfg.telProprio:S.cfg.telGerant,d.text())}
+  api('demande',{body:d.data(),keepalive:true}).catch(()=>{});
+  if(d.to!=='p')setTimeout(()=>merci(d.thanks),dm.tagName==='A'?400:0);
+  return}
  const a=e.target.closest('[data-act]');if(!a)return;
- const id=a.dataset.id,act=a.dataset.act,re=()=>{$('#app').innerHTML=VIEWS[view]();window.scrollTo(0,0)};
- switch(act){
+ const id=a.dataset.id,re=()=>{$('#app').innerHTML=VIEWS[view]();window.scrollTo(0,0)};
+ switch(a.dataset.act){
   case'close':closeSheet();break;
   case'p-log':case's-log':W.log=id;mem.set('ndi-log',id);re();break;
   case'p-forget':mem.set('ndi-log','');re();break;
   case'p-mode':W.mode=a.dataset.m;re();break;
   case's-cat':W.cat=a.dataset.c;re();break;
-  case's-urg':{const d=$('#s-desc').value;W.urg=a.dataset.u==='1';re();$('#s-desc').value=d;$('#s-desc').dispatchEvent(new Event('input',{bubbles:true}));break}
+  case's-urg':{const d=$('#s-desc').value;W.urg=a.dataset.u==='1';re();$('#s-desc').value=d;break}
+  case'pin':{if(a.dataset.n==='del')pin=pin.slice(0,-1);else if(pin.length<6)pin+=a.dataset.n;pinMsg='';re();
+   if(pin.length===6){pinMsg='Vérification…';re();try{const j=await api('login',{body:{pin}});tok=j.token;mem.set('ndi-token',tok);pin='';route()}catch(err){pin='';pinMsg=err.message;re()}}break}
+  case'logout':tok='';mem.set('ndi-token','');S.gLoaded=false;go('accueil');break;
   case'm-prev':mois=shift(mois,-1);re();break;
   case'm-next':mois=shift(mois,1);re();break;
+  case'y-prev':annee--;re();break;
+  case'y-next':annee++;re();break;
+  case'h-mois':mois=a.dataset.k;go('gerant');break;
+  case'csv':csv();break;
   case'unit':sheetUnit(id);break;
   case'mt-show':$('#mt-box').innerHTML=`<label for="mt-in">Montant reçu (FCFA)</label><input id="mt-in" inputmode="numeric" value="${esc((S.logs[id]||{}).loyer||'')}"><p style="color:var(--mute);font-size:15px">Puis touchez Wave, Orange Money, Espèces ou Free Money au-dessus.</p>`;$('#mt-in').focus();break;
-  case'mode':createFac(id,a.dataset.m);break;
+  case'mode':payer(id,a.dataset.m);break;
   case'edit':sheetEdit(id,false);break;
   case'libre':sheetEdit(id,true);break;
   case'depart':confirmSheet('Le locataire est parti ?','depart-ok',id,'Oui, il est parti');break;
   case'depart-ok':sheetEdit(id,true);break;
   case'annul':confirmSheet('Annuler ce paiement ?','annul-ok',id,'Oui, annuler');break;
-  case'annul-ok':if(await save(()=>db.doc('factures/'+id).delete(),'Paiement annulé.')){delete S.fac[id];closeSheet();render()}break;
-  case'pb-ok':await save(()=>db.doc('signalements/'+id).update({etat:'regle'}),'Problème réglé.');break;
-  case'pb-new':W.np={};sheetPb();break;
-  case'np-log':W.np.log=id;sheetPb();break;
-  case'np-cat':W.np.cat=a.dataset.c;sheetPb();break;
-  case'np-save':{const p={log:W.np.log,cat:W.np.cat,desc:($('#np-desc').value||'').trim(),urg:false,nom:'',tel:'',etat:'nouveau',date:today(),ts:Date.now()};
-   if(await save(()=>db.collection('signalements').add(p),'Problème noté.'))closeSheet();break}
+  case'annul-ok':if(await act({action:'annuler',facture:id},'Paiement annulé.')){closeSheet();render()}break;
+  case'dem-ok':await act({action:'demande',demande:id,etat:'traite'},'Message traité.');break;
+  case'dem-pay':{const d=S.dem.find(x=>String(x.id)===id);if(!d)break;if(d.mois)mois=d.mois;
+   await act({action:'demande',demande:id,etat:'traite'});go('gerant');setTimeout(()=>sheetUnit(d.logement),300);break}
  }
 });
-function sheetPb(){const n=W.np;
- if(!n.log)return sheet('Quel logement ?',unitPicker('np-log'));
- if(!n.cat)return sheet('Quel problème ?',`<div class="grid2">${PBS.map(([k,l])=>`<button type="button" class="pick" data-act="np-cat" data-c="${l}">${I[k]}<span style="font-size:17px;color:var(--ink)">${l}</span></button>`).join('')}</div>`);
- sheet(`${esc(n.cat)} au ${esc(n.log)}`,`<label for="np-desc">Détails (facultatif)</label><textarea id="np-desc"></textarea><button type="button" class="btn c-g" style="margin-top:16px" data-act="np-save">Enregistrer</button>`)}
-
 document.addEventListener('submit',async e=>{const f=e.target,k=f.dataset.form;if(!k)return;e.preventDefault();const d=Object.fromEntries(new FormData(f).entries());
- if(k==='log'){const id=f.dataset.id;const l={...(S.logs[id]||{}),locataire:d.locataire.trim(),tel:d.tel.trim(),loyer:digits(d.loyer),statut:'occupe'};
-  if(await save(async()=>{await db.doc('logements/'+id).set(l);await db.doc('annonces/'+id).set({dispo:false})},'Enregistré.')){S.logs[id]=l;S.ann[id]={dispo:false};closeSheet();render()}}
- else if(k==='annonce'){const id=f.dataset.id;const l={...(S.logs[id]||{}),locataire:'',tel:'',loyer:digits(d.loyer),note:d.note.trim(),statut:'libre'};const an={dispo:true,loyer:l.loyer,note:l.note};
-  if(await save(async()=>{await db.doc('logements/'+id).set(l);await db.doc('annonces/'+id).set(an)},'Affiché comme libre.')){S.logs[id]=l;S.ann[id]=an;closeSheet();render()}}
- else if(k==='cfg'){const n={...S.cfg,...d};if(await save(()=>db.doc('config/general').set(n),'Réglages enregistrés.')){S.cfg=n;location.hash='gerant'}}
+ if(k==='locataire'||k==='libre'){if(await act({action:k,id:f.dataset.id,...d},k==='libre'?'Affiché comme libre.':'Enregistré.')){closeSheet();render()}}
+ else if(k==='cfg'){if(await act({action:'config',cfg:d},'Réglages enregistrés.'))go('gerant')}
 });
 
-/* ===== données ===== */
-route();
-(async()=>{
- try{db=typeof claude==='undefined'?null:await claude.use('db')}catch{db=null}
- dbTried=true;
- try{const u=db&&await claude.use('user');if(u&&u.canEdit){const r=await u.canEdit();canEdit=r===true?true:r===false?false:null}}catch{}
- if(canEdit===true&&!location.hash)return route(),load();
- if(!db){render();return}
- load()})();
-function load(){
- const timer=setTimeout(()=>{S.annLoaded=true;if(!S.loaded){S.loaded=true}render()},10000);
- db.doc('config/general').onSnapshot(s=>{if(s.exists){S.cfg={...CONFIG,...s.data()};if(view!=='reglages')render()}},()=>{});
- db.collection('annonces').onSnapshot(s=>{S.ann={};s.docs.forEach(d=>S.ann[d.id]=d.data());if(!s.metadata.fromCache)S.annLoaded=true;render()},()=>{S.annLoaded=true;render()});
- if(canEdit===false){render();return}
- let got=0;const once=fn=>{let first=true;return s=>{fn(s);if(first){first=false;if(++got>=2){S.loaded=true;clearTimeout(timer)}}render()}};
- const fail=()=>{S.loaded=true;render()};
- db.collection('logements').onSnapshot(once(s=>{S.logs={};s.docs.forEach(d=>S.logs[d.id]=d.data())}),fail);
- db.collection('factures').onSnapshot(once(s=>{S.fac={};s.docs.forEach(d=>S.fac[d.id]={...d.data(),id:d.id})}),fail);
- db.collection('signalements').onSnapshot(s=>{S.pb=s.docs.map(d=>({...d.data(),id:d.id}));render()},()=>{});
-}
+route();loadPublic();
 }
 </script>
 </body>
